@@ -51,7 +51,8 @@
     <script>
         const API_URL = "https://script.google.com/macros/s/AKfycbzO_Ru0WcvulM_roSa05sCOlTj9IdLrk-cTmpunluaWDalCJi-voV10h7clEiv4mFC-bg/exec";
         const HARGA_API_URL = "https://script.google.com/macros/s/AKfycbz1IMWmOwhsjpVaQCZu5caC-TId_Xi2ySdLuskxiG_rS4yoG02ak3TdrYril4YpcYKe/exec";
-        const LOGO_URL = "https://lh3.googleusercontent.com/d/1F055wulsiC-LDjW_NMZ4yXsMSCDj53TW"; 
+        const LOGO_URL = "https://lh3.googleusercontent.com/d/1F055wulsiC-LDjW_NMZ4yXsMSCDj53TW";
+        const HARGA_CACHE_KEY = "asheeqa_pamflet_shared_harga_v1";
     </script>
 
     <div class="w-full lg:w-72 bg-slate-900 lg:h-screen text-slate-300 p-4 lg:p-6 flex flex-col lg:fixed shadow-xl z-30">
@@ -67,7 +68,6 @@
         <nav class="flex flex-row lg:flex-col gap-1 lg:space-y-3 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 no-scrollbar">
             <a data-page="dashboard" onclick="showPage('dashboard', this)" class="nav-item active flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg font-semibold whitespace-nowrap"><i class="fas fa-th-large w-4 lg:w-6"></i> Dashboard</a>
             <a data-page="input" onclick="showPage('input', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-plus-circle w-4 lg:w-6"></i> Input</a>
-            <a data-page="kategori" onclick="showPage('kategori', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-tags w-4 lg:w-6"></i> Daftar Harga</a>
             <a data-page="estimasi" onclick="showPage('estimasi', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fab fa-whatsapp w-4 lg:w-6"></i> Estimasi</a>
             <a data-page="orderflow" onclick="showPage('orderflow', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-tasks w-4 lg:w-6"></i> Flow</a>
             <a data-page="riwayat" onclick="showPage('riwayat', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-history w-4 lg:w-6"></i> Riwayat</a>
@@ -137,7 +137,7 @@
                         <div id="items-container" class="space-y-4">
                             <div class="item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
                                 <select class="item-kategori p-3 rounded-xl border outline-none bg-white font-medium" onchange="onKategoriChange(this)">
-                                    <option value="">-- Daftar Harga --</option>
+                                    <option value="">-- Kategori Barang --</option>
                                 </select>
                                 <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none">
                                 <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty p-3 rounded-xl border outline-none" oninput="onQtyInput(this)">
@@ -226,24 +226,6 @@
                     </div>
                     <button onclick="simpanMutasi()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 rounded-2xl transition shadow-lg">PROSES PERALIHAN DANA</button>
                 </div>
-            </div>
-        </div>
-
-        <div id="kategori" class="page-section p-10 space-y-6">
-            <div class="max-w-4xl mx-auto bg-white p-8 rounded-3xl shadow-sm border border-slate-100 space-y-6">
-                <div class="flex justify-between items-center border-b pb-4">
-                    <div>
-                        <h2 class="text-2xl font-bold text-slate-800">Pengaturan Daftar Harga</h2>
-                        <p class="text-xs text-slate-400 mt-1">Atur harga berdasarkan rentang Qty (kosongkan "Sampai Qty" jika tidak ada batas atas).</p>
-                    </div>
-                    <button onclick="tambahBarisKategori()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl font-bold text-sm shadow transition">
-                        + Tambah Item Harga
-                    </button>
-                </div>
-                <div id="container-daftar-harga" class="space-y-4"></div>
-                <button onclick="simpanKategori()" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 rounded-2xl transition shadow-lg">
-                    SIMPAN DAFTAR HARGA
-                </button>
             </div>
         </div>
 
@@ -563,14 +545,7 @@
         let localNotaList = [];
         let localExpList = [];
         let isManualDP = false;
-        let masterKategoriList = [
-            {
-                nama: "Spanduk",
-                harga: 25000,
-                tipe: "spanduk",
-                tiers: [{ minQty: 1, maxQty: "", harga: 25000 }]
-            }
-        ];
+        let masterKategoriList = [];
 
         function formatInputRupiah(elm) {
             let val = elm.value.replace(/[^0-9]/g, '');
@@ -608,7 +583,6 @@
             const navEl = element ? (element.closest ? (element.closest('.nav-item') || element) : element)
                                   : document.querySelector(`.nav-item[data-page="${pageId}"]`);
             if(navEl && navEl.classList) navEl.classList.add('active');
-            if(pageId === 'kategori') renderKategoriTable();
         }
 
         function showInput(type, element) {
@@ -624,7 +598,7 @@
 
         function normalisasiItemHarga(item) {
             const hargaDasar = Number(item.harga || 0);
-            let tiers = Array.isArray(item.tiers) && item.tiers.length > 0
+            const tiers = Array.isArray(item.tiers) && item.tiers.length > 0
                 ? item.tiers.map(t => ({
                     minQty: Number(t.minQty || 0),
                     maxQty: (t.maxQty === '' || t.maxQty === null || t.maxQty === undefined) ? '' : Number(t.maxQty),
@@ -632,30 +606,48 @@
                 }))
                 : [{ minQty: 1, maxQty: '', harga: hargaDasar }];
             return {
-                nama: item.nama,
+                nama: String(item.nama || '').trim(),
                 harga: tiers[0] ? Number(tiers[0].harga || hargaDasar) : hargaDasar,
                 tipe: item.tipe || 'normal',
                 tiers
             };
         }
 
+        function loadKategoriCache() {
+            try {
+                const raw = localStorage.getItem(HARGA_CACHE_KEY);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    masterKategoriList = parsed.map(normalisasiItemHarga).filter(k => k.nama);
+                    return masterKategoriList.length > 0;
+                }
+            } catch (e) {
+                console.error("Baca cache daftar harga gagal:", e);
+            }
+            return false;
+        }
+
         async function loadKategori() {
+            loadKategoriCache();
+            populateKategoriSelects();
             try {
                 const res = await fetch(`${HARGA_API_URL}?action=getKategori`);
                 const data = await res.json();
-                if (Array.isArray(data) && data.length > 0) {
-                    masterKategoriList = data.map(normalisasiItemHarga);
+                if (Array.isArray(data)) {
+                    masterKategoriList = data.map(normalisasiItemHarga).filter(k => k.nama);
+                    localStorage.setItem(HARGA_CACHE_KEY, JSON.stringify(masterKategoriList));
+                    populateKategoriSelects();
                 }
             } catch (e) {
-                console.error("Load daftar harga error", e);
+                console.error("Load daftar harga dari cloud error:", e);
             }
-            populateKategoriSelects();
         }
 
         function populateKategoriSelects() {
             document.querySelectorAll('.item-kategori').forEach(sel => {
                 const current = sel.value;
-                sel.innerHTML = '<option value="">-- Daftar Harga --</option>';
+                sel.innerHTML = '<option value="">-- Kategori Barang --</option>';
                 masterKategoriList.forEach(k => {
                     const norm = normalisasiItemHarga(k);
                     const opt = document.createElement('option');
@@ -725,150 +717,6 @@
             hitungTotal();
         }
 
-        function renderTierRowHtml(tier = { minQty: '', maxQty: '', harga: 0 }) {
-            const maxVal = (tier.maxQty === '' || tier.maxQty === null || tier.maxQty === undefined) ? '' : tier.maxQty;
-            return `
-                <div class="tier-row grid grid-cols-2 sm:grid-cols-4 gap-2 items-center bg-white p-2.5 rounded-xl border border-slate-200">
-                    <div>
-                        <label class="block text-[10px] font-bold text-slate-400 uppercase">Dari Qty</label>
-                        <input type="number" min="0" step="any" placeholder="cth: 1" value="${tier.minQty}" class="tier-min p-2 border rounded-lg w-full text-xs outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-bold text-slate-400 uppercase">Sampai Qty</label>
-                        <input type="number" min="0" step="any" placeholder="cth: 5 (kosong = ∞)" value="${maxVal}" class="tier-max p-2 border rounded-lg w-full text-xs outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-bold text-slate-400 uppercase">Harga (Rp)</label>
-                        <input type="text" placeholder="35.000" value="${Number(tier.harga || 0).toLocaleString('id-ID')}" oninput="formatInputRupiah(this)" class="tier-harga p-2 border rounded-lg w-full text-xs font-semibold outline-none">
-                    </div>
-                    <div class="flex items-end justify-end h-full pt-4">
-                        <button type="button" onclick="hapusTierRow(this)" class="text-rose-500 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg text-xs font-semibold">
-                            <i class="fas fa-times"></i> Hapus
-                        </button>
-                    </div>
-                </div>`;
-        }
-
-        function renderKategoriTable() {
-            const container = document.getElementById('container-daftar-harga');
-            container.innerHTML = '';
-            masterKategoriList.forEach(k => {
-                const norm = normalisasiItemHarga(k);
-                container.appendChild(createDaftarHargaCard(norm));
-            });
-        }
-
-        function createDaftarHargaCard(item = { nama: '', tipe: 'normal', tiers: [{ minQty: 1, maxQty: 5, harga: 35000 }, { minQty: 6, maxQty: 10, harga: 25000 }] }) {
-            const card = document.createElement('div');
-            card.className = 'daftar-harga-card bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4';
-            const tiersHtml = (item.tiers && item.tiers.length > 0 ? item.tiers : [{ minQty: 1, maxQty: '', harga: 0 }])
-                .map(t => renderTierRowHtml(t))
-                .join('');
-
-            card.innerHTML = `
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-                    <div class="sm:col-span-6">
-                        <label class="block text-xs font-bold text-slate-500 mb-1">Nama Item / Kategori</label>
-                        <input type="text" placeholder="Contoh: ID Card / Spanduk" value="${item.nama}" class="kat-nama p-2.5 border rounded-xl w-full bg-white text-sm font-semibold outline-none">
-                    </div>
-                    <div class="sm:col-span-4">
-                        <label class="block text-xs font-bold text-slate-500 mb-1">Aturan Hitung</label>
-                        <select class="kat-tipe p-2.5 border rounded-xl bg-white w-full text-sm outline-none">
-                            <option value="normal" ${item.tipe !== 'spanduk' ? 'selected' : ''}>Normal</option>
-                            <option value="spanduk" ${item.tipe === 'spanduk' ? 'selected' : ''}>Spanduk (<0,5 tetap, >=0,5 naik)</option>
-                        </select>
-                    </div>
-                    <div class="sm:col-span-2 flex sm:justify-end pt-5">
-                        <button type="button" onclick="this.closest('.daftar-harga-card').remove()" class="text-rose-500 hover:bg-rose-50 px-3 py-2 rounded-xl text-xs font-bold border border-rose-200 bg-white">
-                            <i class="fas fa-trash"></i> Hapus
-                        </button>
-                    </div>
-                </div>
-                <div class="space-y-2">
-                    <div class="flex justify-between items-center">
-                        <span class="text-xs font-bold text-slate-600">Rentang Qty & Harga</span>
-                        <button type="button" onclick="tambahTierRow(this)" class="text-emerald-600 hover:underline text-xs font-bold">+ Tambah Rentang Qty</button>
-                    </div>
-                    <div class="tiers-list space-y-2">${tiersHtml}</div>
-                </div>`;
-            return card;
-        }
-
-        function tambahTierRow(btn) {
-            const listEl = btn.closest('.daftar-harga-card').querySelector('.tiers-list');
-            const div = document.createElement('div');
-            div.innerHTML = renderTierRowHtml({ minQty: '', maxQty: '', harga: 0 });
-            listEl.appendChild(div.firstElementChild);
-        }
-
-        function hapusTierRow(btn) {
-            const listEl = btn.closest('.tiers-list');
-            if (listEl.querySelectorAll('.tier-row').length <= 1) {
-                return alert("Minimal harus ada 1 baris harga pada item ini.");
-            }
-            btn.closest('.tier-row').remove();
-        }
-
-        function tambahBarisKategori() {
-            const container = document.getElementById('container-daftar-harga');
-            container.appendChild(createDaftarHargaCard());
-        }
-
-        async function simpanKategori() {
-            const list = [];
-            document.querySelectorAll('.daftar-harga-card').forEach(card => {
-                const nama = card.querySelector('.kat-nama').value.trim();
-                const tipe = card.querySelector('.kat-tipe').value;
-                const tiers = [];
-
-                card.querySelectorAll('.tier-row').forEach(tr => {
-                    const minRaw = tr.querySelector('.tier-min').value.trim();
-                    const maxRaw = tr.querySelector('.tier-max').value.trim();
-                    const harga = parseRupiah(tr.querySelector('.tier-harga').value);
-                    const minQty = minRaw === '' ? 0 : Number(minRaw);
-                    const maxQty = maxRaw === '' ? '' : Number(maxRaw);
-
-                    if (minRaw !== '' || maxRaw !== '' || harga > 0) {
-                        tiers.push({ minQty, maxQty, harga });
-                    }
-                });
-
-                if (nama) {
-                    const hargaUtama = tiers.length > 0 ? tiers[0].harga : 0;
-                    list.push({
-                        nama,
-                        satuan: 'pcs',
-                        catatan: '',
-                        harga: hargaUtama,
-                        tipe,
-                        tiers: tiers.length > 0 ? tiers : [{ minQty: 1, maxQty: '', harga: hargaUtama }]
-                    });
-                }
-            });
-
-            masterKategoriList = list;
-            populateKategoriSelects();
-            document.querySelectorAll('#items-container .item-row').forEach(row => {
-                row.querySelector('.price').dataset.manualPrice = '';
-                syncRowPriceFromTier(row, true);
-            });
-            hitungTotal();
-
-            setLoading(true);
-            try {
-                await fetch(HARGA_API_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain' },
-                    body: JSON.stringify({ tipe: "SimpanKategori", list: list })
-                });
-            } catch (e) {
-                console.error("Simpan daftar harga gagal:", e);
-            } finally {
-                setTimeout(() => setLoading(false), 1200);
-            }
-        }
-
         function buildDropdownSelector() {
             const bulanList = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
             const cbBulan = document.getElementById('searchBulan');
@@ -894,7 +742,7 @@
             newRow.className = 'item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100';
             newRow.innerHTML = `
                 <select class="item-kategori p-3 rounded-xl border outline-none bg-white font-medium" onchange="onKategoriChange(this)">
-                    <option value="">-- Daftar Harga --</option>
+                    <option value="">-- Kategori Barang --</option>
                 </select>
                 <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none">
                 <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty p-3 rounded-xl border outline-none" oninput="onQtyInput(this)">
@@ -1748,7 +1596,7 @@
             document.getElementById('items-container').innerHTML = `
                 <div class="item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
                     <select class="item-kategori p-3 rounded-xl border outline-none bg-white font-medium" onchange="onKategoriChange(this)">
-                        <option value="">-- Daftar Harga --</option>
+                        <option value="">-- Kategori Barang --</option>
                     </select>
                     <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none">
                     <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty p-3 rounded-xl border outline-none" oninput="onQtyInput(this)">
