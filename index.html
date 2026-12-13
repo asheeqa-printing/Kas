@@ -50,8 +50,7 @@
 
     <script>
         const API_URL = "https://script.google.com/macros/s/AKfycbzO_Ru0WcvulM_roSa05sCOlTj9IdLrk-cTmpunluaWDalCJi-voV10h7clEiv4mFC-bg/exec";
-        // Di bagian <script> konfigurasi atas:
-const HARGA_API_URL = "https://script.google.com/macros/s/AKfycbz1IMWmOwhsjpVaQCZu5caC-TId_Xi2ySdLuskxiG_rS4yoG02ak3TdrYril4YpcYKe/exec";
+        const HARGA_API_URL = "https://script.google.com/macros/s/AKfycbz1IMWmOwhsjpVaQCZu5caC-TId_Xi2ySdLuskxiG_rS4yoG02ak3TdrYril4YpcYKe/exec";
         const LOGO_URL = "https://lh3.googleusercontent.com/d/1F055wulsiC-LDjW_NMZ4yXsMSCDj53TW"; 
     </script>
 
@@ -66,12 +65,12 @@ const HARGA_API_URL = "https://script.google.com/macros/s/AKfycbz1IMWmOwhsjpVaQC
             </div>
         </div>
         <nav class="flex flex-row lg:flex-col gap-1 lg:space-y-3 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 no-scrollbar">
-            <a onclick="showPage('dashboard', this)" class="nav-item active flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg font-semibold whitespace-nowrap"><i class="fas fa-th-large w-4 lg:w-6"></i> Dashboard</a>
-            <a onclick="showPage('input', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-plus-circle w-4 lg:w-6"></i> Input</a>
-            <a onclick="showPage('kategori', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-tags w-4 lg:w-6"></i> Daftar Harga</a>
-            <a onclick="showPage('estimasi', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fab fa-whatsapp w-4 lg:w-6"></i> Estimasi</a>
-            <a onclick="showPage('orderflow', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-tasks w-4 lg:w-6"></i> Flow</a>
-            <a onclick="showPage('riwayat', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-history w-4 lg:w-6"></i> Riwayat</a>
+            <a data-page="dashboard" onclick="showPage('dashboard', this)" class="nav-item active flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg font-semibold whitespace-nowrap"><i class="fas fa-th-large w-4 lg:w-6"></i> Dashboard</a>
+            <a data-page="input" onclick="showPage('input', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-plus-circle w-4 lg:w-6"></i> Input</a>
+            <a data-page="kategori" onclick="showPage('kategori', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-tags w-4 lg:w-6"></i> Daftar Harga</a>
+            <a data-page="estimasi" onclick="showPage('estimasi', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fab fa-whatsapp w-4 lg:w-6"></i> Estimasi</a>
+            <a data-page="orderflow" onclick="showPage('orderflow', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-tasks w-4 lg:w-6"></i> Flow</a>
+            <a data-page="riwayat" onclick="showPage('riwayat', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-history w-4 lg:w-6"></i> Riwayat</a>
         </nav>
     </div>
 
@@ -607,7 +606,7 @@ const HARGA_API_URL = "https://script.google.com/macros/s/AKfycbz1IMWmOwhsjpVaQC
             const page = document.getElementById(pageId);
             if(page) page.classList.add('active');
             const navEl = element ? (element.closest ? (element.closest('.nav-item') || element) : element)
-                                  : document.querySelector(`.nav-item[onclick*="'${pageId}'"]`);
+                                  : document.querySelector(`.nav-item[data-page="${pageId}"]`);
             if(navEl && navEl.classList) navEl.classList.add('active');
             if(pageId === 'kategori') renderKategoriTable();
         }
@@ -641,17 +640,17 @@ const HARGA_API_URL = "https://script.google.com/macros/s/AKfycbz1IMWmOwhsjpVaQC
         }
 
         async function loadKategori() {
-    try {
-        const res = await fetch(`${HARGA_API_URL}?action=getKategori`);
-        const data = await res.json();
-        if (Array.isArray(data) && data.length > 0) {
-            masterKategoriList = data.map(normalisasiItemHarga);
+            try {
+                const res = await fetch(`${HARGA_API_URL}?action=getKategori`);
+                const data = await res.json();
+                if (Array.isArray(data) && data.length > 0) {
+                    masterKategoriList = data.map(normalisasiItemHarga);
+                }
+            } catch (e) {
+                console.error("Load daftar harga error", e);
+            }
+            populateKategoriSelects();
         }
-    } catch (e) {
-        console.error("Load daftar harga error", e);
-    }
-    populateKategoriSelects();
-}
 
         function populateKategoriSelects() {
             document.querySelectorAll('.item-kategori').forEach(sel => {
@@ -816,62 +815,30 @@ const HARGA_API_URL = "https://script.google.com/macros/s/AKfycbz1IMWmOwhsjpVaQC
         }
 
         async function simpanKategori() {
-    const list = [];
-    document.querySelectorAll('.daftar-harga-card').forEach(card => {
-        const nama = card.querySelector('.kat-nama').value.trim();
-        const tipe = card.querySelector('.kat-tipe').value;
-        const tiers = [];
+            const list = [];
+            document.querySelectorAll('.daftar-harga-card').forEach(card => {
+                const nama = card.querySelector('.kat-nama').value.trim();
+                const tipe = card.querySelector('.kat-tipe').value;
+                const tiers = [];
 
-        card.querySelectorAll('.tier-row').forEach(tr => {
-            const minRaw = tr.querySelector('.tier-min').value.trim();
-            const maxRaw = tr.querySelector('.tier-max').value.trim();
-            const harga = parseRupiah(tr.querySelector('.tier-harga').value);
-            const minQty = minRaw === '' ? 0 : Number(minRaw);
-            const maxQty = maxRaw === '' ? '' : Number(maxRaw);
+                card.querySelectorAll('.tier-row').forEach(tr => {
+                    const minRaw = tr.querySelector('.tier-min').value.trim();
+                    const maxRaw = tr.querySelector('.tier-max').value.trim();
+                    const harga = parseRupiah(tr.querySelector('.tier-harga').value);
+                    const minQty = minRaw === '' ? 0 : Number(minRaw);
+                    const maxQty = maxRaw === '' ? '' : Number(maxRaw);
 
-            if (minRaw !== '' || maxRaw !== '' || harga > 0) {
-                tiers.push({ minQty, maxQty, harga });
-            }
-        });
+                    if (minRaw !== '' || maxRaw !== '' || harga > 0) {
+                        tiers.push({ minQty, maxQty, harga });
+                    }
+                });
 
-        if (nama) {
-            const hargaUtama = tiers.length > 0 ? tiers[0].harga : 0;
-            list.push({
-                nama,
-                satuan: 'pcs',
-                catatan: '',
-                harga: hargaUtama,
-                tipe,
-                tiers: tiers.length > 0 ? tiers : [{ minQty: 1, maxQty: '', harga: hargaUtama }]
-            });
-        }
-    });
-
-    masterKategoriList = list;
-    populateKategoriSelects();
-    document.querySelectorAll('#items-container .item-row').forEach(row => {
-        row.querySelector('.price').dataset.manualPrice = '';
-        syncRowPriceFromTier(row, true);
-    });
-    hitungTotal();
-
-    setLoading(true);
-    try {
-        await fetch(HARGA_API_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain' },
-            body: JSON.stringify({ tipe: "SimpanKategori", list: list })
-        });
-    } catch (e) {
-        console.error("Simpan daftar harga gagal:", e);
-    }
-    setTimeout(() => setLoading(false), 1200);
-}
                 if (nama) {
                     const hargaUtama = tiers.length > 0 ? tiers[0].harga : 0;
                     list.push({
                         nama,
+                        satuan: 'pcs',
+                        catatan: '',
                         harga: hargaUtama,
                         tipe,
                         tiers: tiers.length > 0 ? tiers : [{ minQty: 1, maxQty: '', harga: hargaUtama }]
@@ -888,7 +855,18 @@ const HARGA_API_URL = "https://script.google.com/macros/s/AKfycbz1IMWmOwhsjpVaQC
             hitungTotal();
 
             setLoading(true);
-            await sendPost({ tipe: "SimpanKategori", list: list });
+            try {
+                await fetch(HARGA_API_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: JSON.stringify({ tipe: "SimpanKategori", list: list })
+                });
+            } catch (e) {
+                console.error("Simpan daftar harga gagal:", e);
+            } finally {
+                setTimeout(() => setLoading(false), 1200);
+            }
         }
 
         function buildDropdownSelector() {
@@ -1038,9 +1016,9 @@ const HARGA_API_URL = "https://script.google.com/macros/s/AKfycbz1IMWmOwhsjpVaQC
 
                 renderOrderflowTable(data.riwayatNota);
                 renderSplitTablesMaster();
-
-                setLoading(false);
-            } catch(e) { console.error("Dashboard error", e);
+            } catch(e) {
+                console.error("Dashboard error", e);
+            } finally {
                 setLoading(false);
             }
         }
@@ -1064,8 +1042,9 @@ const HARGA_API_URL = "https://script.google.com/macros/s/AKfycbz1IMWmOwhsjpVaQC
                 renderSplitTablesMaster();
             } catch(e) { 
                 console.error("Gagal melakukan pencarian bulanan:", e);
+            } finally {
+                setLoading(false);
             }
-            setLoading(false);
         }
 
         function filterKategoriRiwayat(kategori, element) {
@@ -1780,11 +1759,23 @@ const HARGA_API_URL = "https://script.google.com/macros/s/AKfycbz1IMWmOwhsjpVaQC
             populateKategoriSelects();
             hitungTotal(); 
             
-            const btnInput = document.querySelector("nav a[onclick*='input']");
+            const btnInput = document.querySelector("nav a[data-page='input']");
             showPage('input', btnInput);
         }
 
+        function initNavMenus() {
+            document.querySelectorAll('nav a.nav-item[data-page]').forEach(nav => {
+                nav.addEventListener('click', function(ev) {
+                    ev.preventDefault();
+                    showPage(this.dataset.page, this);
+                });
+            });
+        }
+
         window.onload = async function() {
+            setLoading(false);
+            initNavMenus();
+
             document.getElementById('main-logo-img').src = LOGO_URL; 
             document.getElementById('print-logo-img').src = LOGO_URL; 
             
