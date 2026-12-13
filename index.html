@@ -53,6 +53,7 @@
         const HARGA_API_URL = "https://script.google.com/macros/s/AKfycbz1IMWmOwhsjpVaQCZu5caC-TId_Xi2ySdLuskxiG_rS4yoG02ak3TdrYril4YpcYKe/exec";
         const LOGO_URL = "https://lh3.googleusercontent.com/d/1F055wulsiC-LDjW_NMZ4yXsMSCDj53TW";
         const HARGA_CACHE_KEY = "asheeqa_pamflet_shared_harga_v1";
+        const ACTIVE_PAGE_KEY = "asheeqa_active_page";
     </script>
 
     <div class="w-full lg:w-72 bg-slate-900 lg:h-screen text-slate-300 p-4 lg:p-6 flex flex-col lg:fixed shadow-xl z-30">
@@ -575,14 +576,33 @@
             isManualDP = true;
         }
 
+        function getSavedPage() {
+            try {
+                const saved = localStorage.getItem(ACTIVE_PAGE_KEY);
+                const validPages = ['dashboard', 'input', 'estimasi', 'orderflow', 'riwayat'];
+                return validPages.includes(saved) ? saved : 'dashboard';
+            } catch (e) {
+                return 'dashboard';
+            }
+        }
+
         function showPage(pageId, element) {
+            const validPages = ['dashboard', 'input', 'estimasi', 'orderflow', 'riwayat'];
+            const targetPage = validPages.includes(pageId) ? pageId : 'dashboard';
+
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-            const page = document.getElementById(pageId);
+            const page = document.getElementById(targetPage);
             if(page) page.classList.add('active');
             const navEl = element ? (element.closest ? (element.closest('.nav-item') || element) : element)
-                                  : document.querySelector(`.nav-item[data-page="${pageId}"]`);
+                                  : document.querySelector(`.nav-item[data-page="${targetPage}"]`);
             if(navEl && navEl.classList) navEl.classList.add('active');
+
+            try {
+                localStorage.setItem(ACTIVE_PAGE_KEY, targetPage);
+            } catch (e) {
+                console.error("Gagal menyimpan halaman aktif:", e);
+            }
         }
 
         function showInput(type, element) {
@@ -931,6 +951,45 @@
                 item = localNotaList.find(r => String(r[0]) == String(id));
             }
             return item;
+        }
+
+        function cariRiwayatDPPelanggan(namaPelanggan, idNotaAktif) {
+            const targetNama = String(namaPelanggan || '').trim().toLowerCase();
+            if (!targetNama) return { dp: 0, metode: '' };
+
+            const pool = [];
+            if (Array.isArray(globalDataCache.riwayatNota)) pool.push(...globalDataCache.riwayatNota);
+            if (Array.isArray(localNotaList)) pool.push(...localNotaList);
+
+            const seen = new Set();
+            const matching = pool.filter(r => {
+                if (!r || String(r[0]).startsWith('TRF-')) return false;
+                const key = `${r[0]}|${r[1]}|${r[7]}`;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return String(r[1] || '').trim().toLowerCase() === targetNama;
+            });
+
+            matching.sort((a, b) => new Date(a[7] || 0).getTime() - new Date(b[7] || 0).getTime());
+
+            for (const row of matching) {
+                if (String(row[0]) === String(idNotaAktif) && Number(row[4] || 0) === 0) continue;
+                const dpVal = Number(row[4] || 0);
+                const totalVal = Number(row[3] || 0);
+                const sisaVal = Number(row[5] || 0);
+                if (dpVal > 0 && (dpVal < totalVal || sisaVal > 0)) {
+                    return { dp: dpVal, metode: row[6] || '' };
+                }
+            }
+
+            for (const row of matching) {
+                const dpVal = Number(row[4] || 0);
+                if (dpVal > 0) {
+                    return { dp: dpVal, metode: row[6] || '' };
+                }
+            }
+
+            return { dp: 0, metode: '' };
         }
 
         function renderSplitTablesMaster() {
@@ -1404,12 +1463,21 @@
             
             const fmt = (val) => "Rp " + Number(val || 0).toLocaleString('id-ID');
             const totalBayar = Number(item[3] || 0);
-            const dpBayar = Number(item[4] || 0);
+            let dpBayar = Number(item[4] || 0);
             const sisaAwal = Number(item[5] || 0);
             const diskonVal = Number(item[8] || 0);
-            
-            const isLunasLangsung = (dpBayar >= totalBayar || sisaAwal === 0) && !isForceLunas;
-            const isLunasMurni = (sisaAwal === 0 || isForceLunas);
+
+            const riwayatDP = cariRiwayatDPPelanggan(item[1], item[0]);
+            if (dpBayar === 0 && riwayatDP.dp > 0) {
+                dpBayar = riwayatDP.dp;
+            }
+
+            const metodeDP = riwayatDP.metode || item[6] || 'Cash';
+            const metodePelunasan = window._lastPelunasanMetode || item[6] || metodeDP;
+
+            const hasDPData = dpBayar > 0 && dpBayar < totalBayar;
+            const isLunasMurni = Boolean(isForceLunas) || sisaAwal === 0 || hasDPData;
+            const isLunasLangsung = !isLunasMurni && dpBayar >= totalBayar;
 
             document.getElementById('print-cust').innerText = item[1];
             const tglFormatted = new Date(item[7]).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
@@ -1434,7 +1502,7 @@
             const badgeDPContainer = document.getElementById('print-badge-dp-container');
             const badgeLunasContainer = document.getElementById('print-badge-lunas-container');
 
-            document.getElementById('print-badge-dp').innerText = item[6] || 'Cash';
+            document.getElementById('print-badge-dp').innerText = metodeDP;
 
             if (isLunasLangsung) {
                 dpRow.style.display = 'none';
@@ -1448,7 +1516,7 @@
                 dpRow.style.display = 'flex';
                 sisaRow.style.display = 'flex';
 
-                const nominalPelunasan = sisaAwal > 0 ? sisaAwal : (totalBayar - dpBayar);
+                const nominalPelunasan = sisaAwal > 0 ? sisaAwal : Math.max(0, totalBayar - dpBayar);
                 
                 document.getElementById('print-dp-label').innerText = "Uang Muka / DP";
                 document.getElementById('print-dp').innerText = "- " + fmt(dpBayar);
@@ -1457,7 +1525,7 @@
                 
                 stempelElm.classList.remove('hidden');
                 badgeLunasContainer.classList.remove('hidden');
-                document.getElementById('print-badge-lunas').innerText = window._lastPelunasanMetode || item[6] || 'Cash';
+                document.getElementById('print-badge-lunas').innerText = metodePelunasan;
             } 
             else {
                 dpRow.style.display = 'flex';
@@ -1623,6 +1691,9 @@
         window.onload = async function() {
             setLoading(false);
             initNavMenus();
+
+            const savedPage = getSavedPage();
+            showPage(savedPage, document.querySelector(`.nav-item[data-page="${savedPage}"]`));
 
             document.getElementById('main-logo-img').src = LOGO_URL; 
             document.getElementById('print-logo-img').src = LOGO_URL; 
