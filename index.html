@@ -16,10 +16,28 @@
         .input-form.active { display: block; }
         .riwayat-form { display: none; }
         .riwayat-form.active { display: block; }
+
+        /* Sentuhan visual area isi agar tidak polos namun tetap bersih dan nyaman dibaca */
+        .content-canvas {
+            background-color: #f4f7f6;
+            background-image:
+                radial-gradient(at 15% 10%, rgba(16, 185, 129, 0.08) 0px, transparent 45%),
+                radial-gradient(at 88% 18%, rgba(14, 165, 233, 0.07) 0px, transparent 45%),
+                radial-gradient(at 50% 90%, rgba(245, 158, 11, 0.05) 0px, transparent 50%),
+                radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 18px 18px;
+        }
+
+        .soft-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fafcfb 100%);
+            border: 1px solid rgba(203, 213, 225, 0.75);
+            box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+        }
         
         @media print {
             body { 
-                background-color: #ffffff; 
+                background-color: #ffffff !important; 
+                background-image: none !important;
                 color: #000000; 
                 -webkit-print-color-adjust: exact !important; 
                 print-color-adjust: exact !important; 
@@ -54,6 +72,7 @@
         const LOGO_URL = "https://lh3.googleusercontent.com/d/1F055wulsiC-LDjW_NMZ4yXsMSCDj53TW";
         const HARGA_CACHE_KEY = "asheeqa_pamflet_shared_harga_v1";
         const ACTIVE_PAGE_KEY = "asheeqa_active_page";
+        const ESTIMASI_CACHE_KEY = "asheeqa_estimasi_hari_v1";
     </script>
 
     <div class="w-full lg:w-72 bg-slate-900 lg:h-screen text-slate-300 p-4 lg:p-6 flex flex-col lg:fixed shadow-xl z-30">
@@ -75,53 +94,59 @@
         </nav>
     </div>
 
-    <div class="flex-1 w-full lg:pl-72 min-h-screen flex flex-col relative overflow-x-hidden">
+    <div class="content-canvas flex-1 w-full lg:pl-72 min-h-screen flex flex-col relative overflow-x-hidden">
         <div id="loading-state" class="hidden fixed inset-0 bg-slate-100/70 flex flex-col items-center justify-center z-20">
             <div class="animate-spin rounded-full h-12 w-12 border-4 border-emerald-500 border-t-transparent mb-4"></div>
             <p class="text-slate-600 font-semibold text-sm">Sedang memproses sinkronisasi data...</p>
         </div>
 
-        <div id="dashboard" class="page-section active p-10 space-y-8">
-            <div class="flex justify-between items-center">
-                <h2 class="text-2xl font-bold text-slate-800">Dashboard Financial</h2>
-                <button onclick="updateDashboard()" class="bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 px-4 py-2 rounded-xl font-semibold text-sm flex items-center gap-2 transition shadow-sm">
+        <div id="dashboard" class="page-section active p-6 md:p-10 space-y-8">
+            <div class="soft-card p-5 rounded-3xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-l-4 border-l-emerald-500">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Dashboard Financial</h2>
+                    <p class="text-xs text-slate-500 font-medium mt-0.5">Ringkasan saldo kas, arus kas bulanan, dan piutang pelanggan</p>
+                </div>
+                <button onclick="updateDashboard()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition shadow-2xs">
                     <i class="fas fa-sync-alt"></i> Refresh Data
                 </button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-3.5">
+                <div class="soft-card p-5 rounded-3xl flex items-center gap-3.5 border-t-4 border-t-blue-500">
                     <div class="bg-blue-50 text-blue-600 p-3.5 rounded-2xl text-lg shrink-0"><i class="fas fa-wallet"></i></div>
                     <div class="min-w-0"><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Cash</p><h3 id="saldoCash" class="text-lg font-bold text-slate-800 whitespace-nowrap">Rp 0</h3></div>
                 </div>
-                <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-3.5">
+                <div class="soft-card p-5 rounded-3xl flex items-center gap-3.5 border-t-4 border-t-purple-500">
                     <div class="bg-purple-50 text-purple-600 p-3.5 rounded-2xl text-lg shrink-0"><i class="fas fa-university"></i></div>
                     <div class="min-w-0"><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">BNI</p><h3 id="saldoBNI" class="text-lg font-bold text-slate-800 whitespace-nowrap">Rp 0</h3></div>
                 </div>
-                <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-3.5">
+                <div class="soft-card p-5 rounded-3xl flex items-center gap-3.5 border-t-4 border-t-orange-500">
                     <div class="bg-orange-50 text-orange-600 p-3.5 rounded-2xl text-lg shrink-0"><i class="fas fa-university"></i></div>
                     <div class="min-w-0"><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">BRI</p><h3 id="saldoBRI" class="text-lg font-bold text-slate-800 whitespace-nowrap">Rp 0</h3></div>
                 </div>
-                <div class="bg-white p-5 rounded-3xl shadow-sm border border-slate-100 flex items-center gap-3.5">
+                <div class="soft-card p-5 rounded-3xl flex items-center gap-3.5 border-t-4 border-t-cyan-500">
                     <div class="bg-cyan-50 text-cyan-600 p-3.5 rounded-2xl text-lg shrink-0"><i class="fas fa-university"></i></div>
                     <div class="min-w-0"><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Mandiri</p><h3 id="saldoMandiri" class="text-lg font-bold text-slate-800 whitespace-nowrap">Rp 0</h3></div>
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                <div class="bg-emerald-500 p-6 rounded-3xl text-white shadow-lg"><p class="text-emerald-100 text-sm">Masuk (Bln Ini)</p><h4 id="totalPemasukan" class="text-2xl font-bold mt-1">Rp 0</h4></div>
-                <div class="bg-red-500 p-6 rounded-3xl text-white shadow-lg"><p class="text-red-100 text-sm">Keluar (Bln Ini)</p><h4 id="totalPengeluaran" class="text-2xl font-bold mt-1">Rp 0</h4></div>
-                <div class="bg-purple-600 p-6 rounded-3xl text-white shadow-lg"><p class="text-purple-100 text-sm">Laba Bersih</p><h4 id="totalKeuntungan" class="text-2xl font-bold mt-1">Rp 0</h4></div>
+                <div class="bg-gradient-to-br from-emerald-500 to-teal-600 p-6 rounded-3xl text-white shadow-lg"><p class="text-emerald-100 text-sm">Masuk (Bln Ini)</p><h4 id="totalPemasukan" class="text-2xl font-bold mt-1">Rp 0</h4></div>
+                <div class="bg-gradient-to-br from-rose-500 to-red-600 p-6 rounded-3xl text-white shadow-lg"><p class="text-red-100 text-sm">Keluar (Bln Ini)</p><h4 id="totalPengeluaran" class="text-2xl font-bold mt-1">Rp 0</h4></div>
+                <div class="bg-gradient-to-br from-purple-600 to-indigo-700 p-6 rounded-3xl text-white shadow-lg"><p class="text-purple-100 text-sm">Laba Bersih</p><h4 id="totalKeuntungan" class="text-2xl font-bold mt-1">Rp 0</h4></div>
             </div>
-            <div class="bg-amber-500 p-6 rounded-3xl text-white shadow-lg w-full">
+            <div class="bg-gradient-to-r from-amber-500 via-amber-500 to-orange-500 p-6 rounded-3xl text-white shadow-lg w-full">
                 <p class="text-amber-100 text-sm">Total Piutang (Sisa di Pelanggan)</p>
                 <h4 id="totalPiutang" class="text-3xl font-bold mt-1">Rp 0</h4>
             </div>
         </div>
 
-        <div id="input" class="page-section p-10">
-            <div class="max-w-4xl mx-auto bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
-                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
-                    <h2 class="text-2xl font-bold text-slate-800">Input Transaksi</h2>
-                    <div class="bg-slate-100 p-1 rounded-xl flex flex-wrap gap-1 max-w-full">
+        <div id="input" class="page-section p-6 md:p-10">
+            <div class="max-w-4xl mx-auto soft-card p-6 md:p-8 rounded-3xl border-t-4 border-t-emerald-500">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 pb-4 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Input Transaksi</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Catat pemesanan baru, pengeluaran operasional, atau mutasi kas</p>
+                    </div>
+                    <div class="bg-slate-100/90 p-1.5 rounded-xl flex flex-wrap gap-1 max-w-full border border-slate-200/70">
                         <button onclick="showInput('pemesanan', this)" class="form-tab-btn px-5 py-2.5 rounded-lg font-semibold text-sm bg-emerald-500 text-white shadow-sm">Pemesanan</button>
                         <button onclick="showInput('pengeluaran', this)" class="form-tab-btn px-5 py-2.5 rounded-lg font-semibold text-sm text-slate-500">Pengeluaran</button>
                         <button onclick="showInput('peralihan', this)" class="form-tab-btn px-5 py-2.5 rounded-lg font-semibold text-sm text-slate-500">Mutasi</button>
@@ -129,20 +154,26 @@
                 </div>
 
                 <div id="form-pemesanan" class="input-form active space-y-6">
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-600 mb-2">Nama Customer</label>
-                        <input type="text" id="custName" placeholder="Masukkan nama customer" class="w-full p-4 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold text-slate-600 mb-2">Nama Customer</label>
+                            <input type="text" id="custName" placeholder="Masukkan nama customer" class="w-full p-4 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-2">Estimasi Waktu (Hari)</label>
+                            <input type="number" id="inputEstimasiHari" min="0" value="7" placeholder="Contoh: 3" class="w-full p-4 border border-slate-200 rounded-2xl outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-semibold text-slate-800">
+                        </div>
                     </div>
                     <div>
                         <label class="block text-sm font-semibold text-slate-600 mb-2">Daftar Item Pemesanan</label>
                         <div id="items-container" class="space-y-4">
-                            <div class="item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                            <div class="item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100/80">
                                 <select class="item-kategori p-3 rounded-xl border outline-none bg-white font-medium" onchange="onKategoriChange(this)">
                                     <option value="">-- Kategori Barang --</option>
                                 </select>
-                                <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none">
-                                <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty p-3 rounded-xl border outline-none" oninput="onQtyInput(this)">
-                                <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); this.dataset.manualPrice='1'; hitungTotal()">
+                                <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none bg-white">
+                                <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty p-3 rounded-xl border outline-none bg-white" oninput="onQtyInput(this)">
+                                <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none bg-white" oninput="formatInputRupiah(this); this.dataset.manualPrice='1'; hitungTotal()">
                                 <span class="subtotal-text font-bold text-right text-slate-800">Rp 0</span>
                             </div>
                         </div>
@@ -151,10 +182,10 @@
 
                     <div>
                         <label class="block text-sm font-semibold text-slate-600 mb-2">Diskon (Opsional)</label>
-                        <input type="text" id="inputDiskon" placeholder="Nominal Diskon" oninput="formatInputRupiah(this); hitungTotal()" class="w-full p-4 border border-slate-200 rounded-2xl outline-none">
+                        <input type="text" id="inputDiskon" placeholder="Nominal Diskon" oninput="formatInputRupiah(this); hitungTotal()" class="w-full p-4 border border-slate-200 rounded-2xl outline-none bg-white">
                     </div>
 
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-semibold text-slate-600 mb-2">Metode Pembayaran</label>
                             <select id="sumberDana" class="w-full p-4 border border-slate-200 rounded-2xl bg-white outline-none">
@@ -173,10 +204,10 @@
                                     <option value="1">Lunas 100%</option>
                                 </select>
                             </div>
-                            <input type="text" id="inputDP" placeholder="Nominal Bayar/DP" oninput="formatInputRupiah(this); markManualDP(); hitungTotal()" class="w-full p-4 border border-slate-200 rounded-2xl outline-none">
+                            <input type="text" id="inputDP" placeholder="Nominal Bayar/DP" oninput="formatInputRupiah(this); markManualDP(); hitungTotal()" class="w-full p-4 border border-slate-200 rounded-2xl outline-none bg-white">
                         </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-6 bg-slate-900 text-white p-6 rounded-3xl shadow-inner">
+                    <div class="grid grid-cols-2 gap-6 bg-gradient-to-r from-slate-900 to-slate-800 text-white p-6 rounded-3xl shadow-inner border border-slate-700">
                         <div><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Total Harga</p><p id="grandTotal" class="text-2xl font-bold text-emerald-400">Rp 0</p></div>
                         <div><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Sisa Tagihan</p><p id="sisaTagihanText" class="text-2xl font-bold text-rose-400">Rp 0</p></div>
                     </div>
@@ -189,12 +220,12 @@
                 <div id="form-pengeluaran" class="input-form space-y-6">
                     <div>
                         <label class="block text-sm font-semibold text-slate-600 mb-2">Keperluan / Keterangan Pengeluaran</label>
-                        <input type="text" id="expKeterangan" placeholder="Contoh: Beli Kertas, Bayar Listrik" class="w-full p-4 border rounded-2xl outline-none">
+                        <input type="text" id="expKeterangan" placeholder="Contoh: Beli Kertas, Bayar Listrik" class="w-full p-4 border rounded-2xl outline-none bg-white">
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-semibold text-slate-600 mb-2">Nominal Biaya (Rp)</label>
-                            <input type="text" id="expTotal" placeholder="Masukkan nominal" oninput="formatInputRupiah(this)" class="w-full p-4 border rounded-2xl outline-none">
+                            <input type="text" id="expTotal" placeholder="Masukkan nominal" oninput="formatInputRupiah(this)" class="w-full p-4 border rounded-2xl outline-none bg-white">
                         </div>
                         <div>
                             <label class="block text-sm font-semibold text-slate-600 mb-2">Ambil Dari Kas</label>
@@ -223,17 +254,20 @@
                     </div>
                     <div>
                         <label class="block text-sm font-semibold text-slate-600 mb-2">Jumlah Nominal Mutasi (Rp)</label>
-                        <input type="text" id="mutasiTotal" placeholder="Masukkan nominal transfer" oninput="formatInputRupiah(this)" class="w-full p-4 border rounded-2xl outline-none">
+                        <input type="text" id="mutasiTotal" placeholder="Masukkan nominal transfer" oninput="formatInputRupiah(this)" class="w-full p-4 border rounded-2xl outline-none bg-white">
                     </div>
                     <button onclick="simpanMutasi()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 rounded-2xl transition shadow-lg">PROSES PERALIHAN DANA</button>
                 </div>
             </div>
         </div>
 
-        <div id="estimasi" class="page-section p-10 space-y-6">
-            <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-sm border border-slate-100 space-y-6">
-                <h2 class="text-2xl font-bold text-slate-800 border-b pb-2">Kalkulator Estimasi Harga</h2>
-                <input type="text" id="waCustName" placeholder="Nama Calon Pelanggan" class="w-full p-4 border rounded-2xl outline-none">
+        <div id="estimasi" class="page-section p-6 md:p-10 space-y-6">
+            <div class="max-w-3xl mx-auto soft-card p-6 md:p-8 rounded-3xl space-y-6 border-t-4 border-t-emerald-500">
+                <div class="border-b border-slate-100 pb-3">
+                    <h2 class="text-2xl font-bold text-slate-800">Kalkulator Estimasi Harga</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Hitung perkiraan biaya cetak & kirim rincian langsung ke WhatsApp pelanggan</p>
+                </div>
+                <input type="text" id="waCustName" placeholder="Nama Calon Pelanggan" class="w-full p-4 border rounded-2xl outline-none bg-white">
                 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <select id="waBonusPaket" onchange="hitungEstimasi()" class="w-full p-4 border rounded-2xl bg-white outline-none">
@@ -250,15 +284,15 @@
                 </div>
 
                 <div id="est-items-container" class="space-y-4">
-                    <div class="est-item-row grid grid-cols-3 gap-4 items-center bg-slate-50 p-4 rounded-2xl">
-                        <input type="text" placeholder="Nama Barang" class="est-name p-3 rounded-xl border outline-none">
-                        <input type="text" placeholder="Qty" class="est-qty p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungEstimasi()">
-                        <input type="text" placeholder="Harga Satuan" class="est-price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungEstimasi()">
+                    <div class="est-item-row grid grid-cols-3 gap-4 items-center bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100/80">
+                        <input type="text" placeholder="Nama Barang" class="est-name p-3 rounded-xl border outline-none bg-white">
+                        <input type="text" placeholder="Qty" class="est-qty p-3 rounded-xl border outline-none bg-white" oninput="formatInputRupiah(this); hitungEstimasi()">
+                        <input type="text" placeholder="Harga Satuan" class="est-price p-3 rounded-xl border outline-none bg-white" oninput="formatInputRupiah(this); hitungEstimasi()">
                     </div>
                 </div>
                 <button onclick="addEstItem()" class="text-emerald-600 font-semibold text-sm hover:underline">+ Tambah Barang</button>
                 
-                <div class="bg-emerald-50/50 p-6 rounded-2xl border border-emerald-100 text-sm font-semibold space-y-2 text-slate-700">
+                <div class="bg-emerald-50/70 p-6 rounded-2xl border border-emerald-200/80 text-sm font-semibold space-y-2 text-slate-700">
                     <p>Total Estimasi: <span id="estTotal" class="text-slate-900 font-bold">Rp 0</span></p>
                     <p id="estDPContainer">Wajib DP (<span id="estDPLabel">50%</span>): <span id="estDP" class="text-emerald-600 font-bold">Rp 0</span></p>
                     <p id="estSisaContainer">Sisa Saat Selesai: <span id="estSisa" class="text-rose-500 font-bold">Rp 0</span></p>
@@ -269,16 +303,19 @@
             </div>
         </div>
 
-        <div id="orderflow" class="page-section p-10 space-y-6">
-            <h2 class="text-2xl font-bold text-slate-800">Orderflow Monitoring (Deadline H+7)</h2>
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-x-auto w-full min-w-full">
+        <div id="orderflow" class="page-section p-6 md:p-10 space-y-6">
+            <div class="soft-card p-5 rounded-3xl border-l-4 border-l-indigo-500">
+                <h2 class="text-2xl font-bold text-slate-800">Orderflow Monitoring (Deadline Sesuai Estimasi)</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Pantau tenggat waktu pengerjaan sesuai estimasi hari masing-masing pesanan</p>
+            </div>
+            <div class="soft-card rounded-3xl overflow-x-auto w-full min-w-full">
                 <table class="w-full text-left border-collapse min-w-[650px]">
                     <thead>
-                        <tr class="bg-slate-50 border-b border-slate-200 text-slate-400 font-bold text-xs uppercase tracking-wider">
+                        <tr class="bg-slate-50/90 border-b border-slate-200 text-slate-400 font-bold text-xs uppercase tracking-wider">
                             <th class="p-4">Nama Customer</th>
                             <th class="p-4">Deskripsi Item</th>
                             <th class="p-4">Tanggal Order</th>
-                            <th class="p-4">Deadline (H+7)</th>
+                            <th class="p-4">Deadline</th>
                             <th class="p-4">Sisa Waktu</th>
                             <th class="p-4 text-center">Status</th>
                         </tr>
@@ -288,12 +325,15 @@
             </div>
         </div>
 
-        <div id="riwayat" class="page-section p-10 space-y-8">
-            <div class="flex justify-between items-center">
-                <h2 class="text-2xl font-bold text-slate-800">Riwayat Buku Keuangan</h2>
+        <div id="riwayat" class="page-section p-6 md:p-10 space-y-8">
+            <div class="soft-card p-5 rounded-3xl border-l-4 border-l-emerald-500 flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">Riwayat Buku Keuangan</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Rekap nota pemesanan, pengeluaran, dan mutasi kas</p>
+                </div>
             </div>
             
-            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 bg-white p-4 lg:p-5 rounded-3xl border border-slate-100 shadow-sm">
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 soft-card p-4 lg:p-5 rounded-3xl">
                 <div class="flex flex-wrap p-1 bg-slate-100 rounded-xl gap-1 w-full lg:w-auto">
                     <button onclick="filterKategoriRiwayat('all', this)" class="riwayat-cat-btn px-4 py-2 rounded-lg font-bold text-sm bg-slate-950 text-white shadow-sm">Semua data</button>
                     <button onclick="filterKategoriRiwayat('nota', this)" class="riwayat-cat-btn px-4 py-2 rounded-lg font-semibold text-sm text-slate-500">Pemesanan (Nota)</button>
@@ -311,22 +351,22 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white p-4 rounded-2xl border text-center shadow-sm"><p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Masuk</p><h5 id="miniMasuk" class="text-xl font-bold text-emerald-600">Rp 0</h5></div>
-                <div class="bg-white p-4 rounded-2xl border text-center shadow-sm"><p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Keluar</p><h5 id="miniKeluar" class="text-xl font-bold text-red-500">Rp 0</h5></div>
-                <div class="bg-white p-4 rounded-2xl border text-center shadow-sm"><p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Laba</p><h5 id="miniLaba" class="text-xl font-bold text-purple-600">Rp 0</h5></div>
+                <div class="soft-card p-4 rounded-2xl text-center border-t-4 border-t-emerald-500"><p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Masuk</p><h5 id="miniMasuk" class="text-xl font-bold text-emerald-600">Rp 0</h5></div>
+                <div class="soft-card p-4 rounded-2xl text-center border-t-4 border-t-red-500"><p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Keluar</p><h5 id="miniKeluar" class="text-xl font-bold text-red-500">Rp 0</h5></div>
+                <div class="soft-card p-4 rounded-2xl text-center border-t-4 border-t-purple-500"><p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Laba</p><h5 id="miniLaba" class="text-xl font-bold text-purple-600">Rp 0</h5></div>
             </div>
 
             <div class="w-full relative">
                 <i class="fas fa-search absolute left-4 top-4 text-slate-400"></i>
-                <input type="text" id="liveSearchInput" oninput="liveFilterText()" placeholder="Cari Pelanggan atau Keterangan..." class="w-full p-3.5 pl-12 border border-slate-200 bg-white rounded-2xl outline-none focus:border-emerald-500 font-medium text-sm">
+                <input type="text" id="liveSearchInput" oninput="liveFilterText()" placeholder="Cari Pelanggan atau Keterangan..." class="w-full p-3.5 pl-12 border border-slate-200 bg-white rounded-2xl outline-none focus:border-emerald-500 font-medium text-sm shadow-2xs">
             </div>
 
             <div id="container-tabel-nota" class="riwayat-table-view space-y-3">
                 <h3 class="text-base font-bold text-slate-800 flex items-center gap-2"><i class="fas fa-file-invoice text-emerald-500"></i> Riwayat Pemesanan (Nota)</h3>
-                <div class="bg-white rounded-3xl border overflow-x-auto shadow-sm w-full min-w-full">
+                <div class="soft-card rounded-3xl overflow-x-auto w-full min-w-full">
                     <table class="w-full text-left border-collapse min-w-[500px]">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-400 font-bold text-xs uppercase"><th class="p-4">Pelanggan</th><th class="p-4">Total</th><th class="p-4">Sisa Piutang</th><th class="p-4 text-center">Aksi</th></tr>
+                            <tr class="bg-slate-50/90 border-b border-slate-200 text-slate-400 font-bold text-xs uppercase"><th class="p-4">Pelanggan</th><th class="p-4">Total</th><th class="p-4">Sisa Piutang</th><th class="p-4 text-center">Aksi</th></tr>
                         </thead>
                         <tbody id="tbody-nota" class="divide-y divide-slate-100 text-sm font-medium"></tbody>
                     </table>
@@ -335,10 +375,10 @@
 
             <div id="container-tabel-pengeluaran" class="riwayat-table-view space-y-3">
                 <h3 class="text-base font-bold text-slate-800 flex items-center gap-2"><i class="fas fa-money-bill-wave text-red-500"></i> Riwayat Pengeluaran Operasional</h3>
-                <div class="bg-white rounded-3xl border overflow-x-auto shadow-sm w-full min-w-full">
+                <div class="soft-card rounded-3xl overflow-x-auto w-full min-w-full">
                     <table class="w-full text-left border-collapse min-w-[500px]">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-400 font-bold text-xs uppercase"><th class="p-4">Tgl</th><th class="p-4">Keterangan Keperluan</th><th class="p-4">Total</th><th class="p-4 text-center">Aksi</th></tr>
+                            <tr class="bg-slate-50/90 border-b border-slate-200 text-slate-400 font-bold text-xs uppercase"><th class="p-4">Tgl</th><th class="p-4">Keterangan Keperluan</th><th class="p-4">Total</th><th class="p-4 text-center">Aksi</th></tr>
                         </thead>
                         <tbody id="tbody-pengeluaran" class="divide-y divide-slate-100 text-sm font-medium"></tbody>
                     </table>
@@ -347,10 +387,10 @@
 
             <div id="container-tabel-peralihan" class="riwayat-table-view space-y-3">
                 <h3 class="text-base font-bold text-slate-800 flex items-center gap-2"><i class="fas fa-exchange-alt text-amber-500"></i> Riwayat Peralihan Dana (Mutasi Internal)</h3>
-                <div class="bg-white rounded-3xl border overflow-x-auto shadow-sm w-full min-w-full">
+                <div class="soft-card rounded-3xl overflow-x-auto w-full min-w-full">
                     <table class="w-full text-left border-collapse min-w-[500px]">
                         <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-400 font-bold text-xs uppercase"><th class="p-4">Tgl</th><th class="p-4">Keterangan Mutasi</th><th class="p-4">Jumlah</th><th class="p-4 text-center">Aksi</th></tr>
+                            <tr class="bg-slate-50/90 border-b border-slate-200 text-slate-400 font-bold text-xs uppercase"><th class="p-4">Tgl</th><th class="p-4">Keterangan Mutasi</th><th class="p-4">Jumlah</th><th class="p-4 text-center">Aksi</th></tr>
                         </thead>
                         <tbody id="tbody-peralihan" class="divide-y divide-slate-100 text-sm font-medium"></tbody>
                     </table>
@@ -369,9 +409,15 @@
             </div>
             <form id="form-edit" onsubmit="submitEditNota(event)" class="space-y-4">
                 <input type="hidden" id="edit-id">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Pelanggan</label>
-                    <input type="text" id="edit-nama" placeholder="Nama Pelanggan" required class="w-full p-3 border rounded-xl text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Pelanggan</label>
+                        <input type="text" id="edit-nama" placeholder="Nama Pelanggan" required class="w-full p-3 border rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Estimasi Waktu (Hari)</label>
+                        <input type="number" id="edit-estimasi-hari" min="0" value="7" placeholder="Hari" class="w-full p-3 border rounded-xl text-sm font-semibold">
+                    </div>
                 </div>
                 
                 <div>
@@ -481,6 +527,10 @@
                     <span class="font-bold text-slate-500">Tanggal:</span>
                     <span id="print-tgl" class="font-semibold text-slate-700">-</span>
                 </div>
+                <div class="flex gap-2">
+                    <span class="font-bold text-slate-500">Estimasi Selesai:</span>
+                    <span id="print-estimasi" class="font-semibold text-slate-700">-</span>
+                </div>
             </div>
             
             <div class="flex flex-wrap gap-2 items-center">
@@ -547,6 +597,35 @@
         let localExpList = [];
         let isManualDP = false;
         let masterKategoriList = [];
+
+        function getEstimasiMap() {
+            try {
+                return JSON.parse(localStorage.getItem(ESTIMASI_CACHE_KEY) || "{}");
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function simpanEstimasiHari(idOrNama, hari) {
+            const map = getEstimasiMap();
+            const parsed = Number(hari);
+            const nilaiHari = Number.isFinite(parsed) && parsed >= 0 ? Math.floor(parsed) : 7;
+            if (idOrNama) {
+                map[String(idOrNama).trim().toLowerCase()] = nilaiHari;
+            }
+            localStorage.setItem(ESTIMASI_CACHE_KEY, JSON.stringify(map));
+        }
+
+        function ambilEstimasiHari(item) {
+            const map = getEstimasiMap();
+            const byId = item && item[0] ? map[String(item[0]).trim().toLowerCase()] : undefined;
+            if (byId !== undefined) return Number(byId);
+
+            const byNama = item && item[1] ? map[String(item[1]).trim().toLowerCase()] : undefined;
+            if (byNama !== undefined) return Number(byNama);
+
+            return 7;
+        }
 
         function formatInputRupiah(elm) {
             let val = elm.value.replace(/[^0-9]/g, '');
@@ -759,14 +838,14 @@
         function addItem() {
             const container = document.getElementById('items-container');
             const newRow = document.createElement('div');
-            newRow.className = 'item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100';
+            newRow.className = 'item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100/80';
             newRow.innerHTML = `
                 <select class="item-kategori p-3 rounded-xl border outline-none bg-white font-medium" onchange="onKategoriChange(this)">
                     <option value="">-- Kategori Barang --</option>
                 </select>
-                <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none">
-                <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty p-3 rounded-xl border outline-none" oninput="onQtyInput(this)">
-                <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); this.dataset.manualPrice='1'; hitungTotal()">
+                <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none bg-white">
+                <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty p-3 rounded-xl border outline-none bg-white" oninput="onQtyInput(this)">
+                <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none bg-white" oninput="formatInputRupiah(this); this.dataset.manualPrice='1'; hitungTotal()">
                 <span class="subtotal-text font-bold text-right text-slate-800">Rp 0</span>`;
             container.appendChild(newRow);
             populateKategoriSelects();
@@ -775,11 +854,11 @@
         function addEstItem() {
             const container = document.getElementById('est-items-container');
             const newRow = document.createElement('div');
-            newRow.className = 'est-item-row grid grid-cols-3 gap-4 items-center bg-slate-50 p-4 rounded-2xl';
+            newRow.className = 'est-item-row grid grid-cols-3 gap-4 items-center bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100/80';
             newRow.innerHTML = `
-                <input type="text" placeholder="Nama Barang" class="est-name p-3 rounded-xl border outline-none">
-                <input type="text" placeholder="Qty" class="est-qty p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungEstimasi()">
-                <input type="text" placeholder="Harga Satuan" class="est-price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); hitungEstimasi()">`;
+                <input type="text" placeholder="Nama Barang" class="est-name p-3 rounded-xl border outline-none bg-white">
+                <input type="text" placeholder="Qty" class="est-qty p-3 rounded-xl border outline-none bg-white" oninput="formatInputRupiah(this); hitungEstimasi()">
+                <input type="text" placeholder="Harga Satuan" class="est-price p-3 rounded-xl border outline-none bg-white" oninput="formatInputRupiah(this); hitungEstimasi()">`;
             container.appendChild(newRow);
         }
 
@@ -1117,7 +1196,8 @@
                 
                 if (tglOrder.getMonth() !== now.getMonth() || tglOrder.getFullYear() !== now.getFullYear()) return;
 
-                const tglDeadline = new Date(tglOrder.getTime() + (7 * 24 * 60 * 60 * 1000));
+                const estimasiHari = ambilEstimasiHari(r);
+                const tglDeadline = new Date(tglOrder.getTime() + (estimasiHari * 24 * 60 * 60 * 1000));
                 const daysLeft = Math.ceil((tglDeadline - new Date()) / (1000 * 60 * 60 * 24));
                 const sisaPiutang = Number(r[5] || 0);
 
@@ -1143,7 +1223,7 @@
                     <td class="p-4 font-bold">${r[1] || '-'}</td>
                     <td class="p-4 max-w-xs truncate">${itemsClean}</td>
                     <td class="p-4">${tglOrder.toLocaleDateString('id-ID', {day:'numeric', month:'short'})}</td>
-                    <td class="p-4 font-semibold text-indigo-600">${tglDeadline.toLocaleDateString('id-ID', {day:'numeric', month:'short'})}</td>
+                    <td class="p-4 font-semibold text-indigo-600">${tglDeadline.toLocaleDateString('id-ID', {day:'numeric', month:'short'})} <span class="text-[10px] text-slate-400">(H+${estimasiHari})</span></td>
                     <td class="p-4">${sisaTeks}</td>
                     <td class="p-4 text-center">${statusBadge}</td>`;
                 tbody.appendChild(tr);
@@ -1154,6 +1234,10 @@
             const custName = document.getElementById('custName').value;
             if(!custName) return alert("Nama pelanggan wajib terisi!");
             setLoading(true);
+
+            const estimasiInput = document.getElementById('inputEstimasiHari');
+            const estimasiHari = estimasiInput && estimasiInput.value !== '' ? Number(estimasiInput.value) : 7;
+            simpanEstimasiHari(custName, estimasiHari);
 
             let arrItems = [];
             document.querySelectorAll('.item-row').forEach(row => {
@@ -1256,6 +1340,7 @@
 
             document.getElementById('edit-id').value = item[0];
             document.getElementById('edit-nama').value = item[1] || '';
+            document.getElementById('edit-estimasi-hari').value = ambilEstimasiHari(item);
             document.getElementById('edit-dp').value = Number(item[4] || 0).toLocaleString('id-ID');
             document.getElementById('edit-metode').value = item[6] || 'Cash';
             document.getElementById('edit-diskon').value = Number(item[8] || 0).toLocaleString('id-ID');
@@ -1353,6 +1438,12 @@
             closeEditModal();
             setLoading(true);
 
+            const editId = document.getElementById('edit-id').value;
+            const editNama = document.getElementById('edit-nama').value;
+            const editEst = document.getElementById('edit-estimasi-hari').value;
+            simpanEstimasiHari(editId, editEst);
+            simpanEstimasiHari(editNama, editEst);
+
             let arrItems = [];
             document.querySelectorAll('.edit-item-row').forEach(row => {
                 const n = row.querySelector('.edit-item-name').value;
@@ -1367,8 +1458,8 @@
 
             await sendPost({ 
                 tipe: "EditNota", 
-                id: document.getElementById('edit-id').value, 
-                nama: document.getElementById('edit-nama').value, 
+                id: editId, 
+                nama: editNama, 
                 items: arrItems.join(", "), 
                 total: total, 
                 dp: dp, 
@@ -1482,6 +1573,14 @@
             document.getElementById('print-cust').innerText = item[1];
             const tglFormatted = new Date(item[7]).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
             document.getElementById('print-tgl').innerText = tglFormatted;
+
+            const hariEst = ambilEstimasiHari(item);
+            const baseDate = new Date(item[7] || Date.now());
+            const estDate = new Date(baseDate.getTime() + (hariEst * 24 * 60 * 60 * 1000));
+            const estEl = document.getElementById('print-estimasi');
+            if (estEl) {
+                estEl.innerText = `${hariEst} Hari (${estDate.toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'})})`;
+            }
             
             parseItemsToPrintRows(item[2], totalBayar);
 
@@ -1586,6 +1685,14 @@
             document.getElementById('print-cust').innerText = custName;
             document.getElementById('print-tgl').innerText = new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
 
+            const estimasiInput = document.getElementById('inputEstimasiHari');
+            const hariEst = estimasiInput && estimasiInput.value !== '' ? Math.max(0, Math.floor(Number(estimasiInput.value))) : 7;
+            const estDate = new Date(Date.now() + (hariEst * 24 * 60 * 60 * 1000));
+            const estEl = document.getElementById('print-estimasi');
+            if (estEl) {
+                estEl.innerText = `${hariEst} Hari (${estDate.toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'})})`;
+            }
+
             const diskonRow = document.getElementById('print-diskon-row');
             if (diskonVal > 0) {
                 diskonRow.style.display = 'flex';
@@ -1656,19 +1763,21 @@
         
         function clearPmesananForm() {
             document.getElementById('custName').value = ''; 
+            const estInput = document.getElementById('inputEstimasiHari');
+            if (estInput) estInput.value = '7';
             document.getElementById('inputDP').value = '';
             document.getElementById('inputDiskon').value = '';
             document.getElementById('persenDP').value = '0.5';
             isManualDP = false; 
             
             document.getElementById('items-container').innerHTML = `
-                <div class="item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                <div class="item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-emerald-50/40 p-4 rounded-2xl border border-emerald-100/80">
                     <select class="item-kategori p-3 rounded-xl border outline-none bg-white font-medium" onchange="onKategoriChange(this)">
                         <option value="">-- Kategori Barang --</option>
                     </select>
-                    <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none">
-                    <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty p-3 rounded-xl border outline-none" oninput="onQtyInput(this)">
-                    <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none" oninput="formatInputRupiah(this); this.dataset.manualPrice='1'; hitungTotal()">
+                    <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none bg-white">
+                    <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty p-3 rounded-xl border outline-none bg-white" oninput="onQtyInput(this)">
+                    <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none bg-white" oninput="formatInputRupiah(this); this.dataset.manualPrice='1'; hitungTotal()">
                     <span class="subtotal-text font-bold text-right text-slate-800">Rp 0</span>
                 </div>`;
             
