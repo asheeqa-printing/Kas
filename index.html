@@ -16,7 +16,6 @@
         .input-form { display: none; }
         .input-form.active { display: block; }
 
-        /* Area isi dengan warna lembut & pola titik halus agar tidak polos */
         .content-canvas {
             background-color: #eef6f3;
             background-image:
@@ -155,7 +154,7 @@
         </div>
 
         <div id="input" class="page-section p-6 md:p-10">
-            <div class="max-w-4xl mx-auto soft-card p-6 md:p-8 rounded-3xl border-t-4 border-t-emerald-500">
+            <div class="max-w-5xl mx-auto soft-card p-6 md:p-8 rounded-3xl border-t-4 border-t-emerald-500">
                 <div class="banner-mint flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 p-4 rounded-2xl">
                     <div>
                         <h2 class="text-2xl font-bold text-slate-800">Input Transaksi</h2>
@@ -180,16 +179,24 @@
                         </div>
                     </div>
                     <div>
-                        <label class="block text-sm font-semibold text-slate-600 mb-2">Daftar Item Pemesanan</label>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="block text-sm font-semibold text-slate-600">Daftar Item Pemesanan</label>
+                            <button type="button" onclick="loadKategori()" class="text-xs font-bold text-emerald-700 hover:underline">
+                                <i class="fas fa-sync-alt mr-1"></i> Refresh Harga
+                            </button>
+                        </div>
                         <div id="items-container" class="space-y-4">
-                            <div class="item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-gradient-to-r from-emerald-50/90 to-sky-50/70 p-4 rounded-2xl border border-emerald-200/70">
-                                <select class="item-kategori p-3 rounded-xl border outline-none bg-white font-medium" onchange="onKategoriChange(this)">
-                                    <option value="">-- Kategori Barang --</option>
+                            <div class="item-row grid grid-cols-1 md:grid-cols-12 gap-3 items-center bg-gradient-to-r from-emerald-50/90 to-sky-50/70 p-4 rounded-2xl border border-emerald-200/70">
+                                <select class="item-kategori md:col-span-2 p-3 rounded-xl border outline-none bg-white font-medium text-xs" onchange="onKategoriChange(this)">
+                                    <option value="">-- Kategori --</option>
                                 </select>
-                                <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none bg-white">
-                                <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty p-3 rounded-xl border outline-none bg-white" oninput="onQtyInput(this)">
-                                <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none bg-white" oninput="formatInputRupiah(this); this.dataset.manualPrice='1'; hitungTotal()">
-                                <span class="subtotal-text font-bold text-right text-slate-800">Rp 0</span>
+                                <select class="item-varian hidden md:col-span-2 p-3 rounded-xl border outline-none bg-white font-medium text-xs" onchange="onVarianChange(this)">
+                                    <option value="">-- Ukuran --</option>
+                                </select>
+                                <input type="text" placeholder="Nama Barang" class="item-name md:col-span-3 p-3 rounded-xl border outline-none bg-white text-sm">
+                                <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty md:col-span-2 p-3 rounded-xl border outline-none bg-white text-sm" oninput="onQtyInput(this)">
+                                <input type="text" placeholder="Harga" class="price md:col-span-2 p-3 rounded-xl border outline-none bg-white text-sm" oninput="formatInputRupiah(this); this.dataset.manualPrice='1'; hitungTotal()">
+                                <span class="subtotal-text md:col-span-1 font-bold text-right text-slate-800 text-xs">Rp 0</span>
                             </div>
                         </div>
                         <button onclick="addItem()" class="text-emerald-700 font-semibold text-sm hover:underline mt-2 inline-block">+ Tambah Item Baru</button>
@@ -709,20 +716,43 @@
             element.classList.add('bg-emerald-500', 'text-white', 'shadow-sm');
         }
 
-        function normalisasiItemHarga(item) {
-            const hargaDasar = Number(item.harga || 0);
-            const tiers = Array.isArray(item.tiers) && item.tiers.length > 0
-                ? item.tiers.map(t => ({
-                    minQty: Number(t.minQty || 0),
+        function normalisasiTiers(rawTiers, fallbackHarga = 0) {
+            if (Array.isArray(rawTiers) && rawTiers.length > 0) {
+                return rawTiers.map(t => ({
+                    minQty: Number(t.minQty || 1),
                     maxQty: (t.maxQty === '' || t.maxQty === null || t.maxQty === undefined) ? '' : Number(t.maxQty),
                     harga: Number(t.harga || 0)
-                }))
-                : [{ minQty: 1, maxQty: '', harga: hargaDasar }];
+                }));
+            }
+            return [{ minQty: 1, maxQty: '', harga: Number(fallbackHarga || 0) }];
+        }
+
+        function normalisasiItemHarga(item) {
+            const hargaDasar = Number(item.harga || 0);
+            let subVarian = [];
+
+            if (Array.isArray(item.subVarian) && item.subVarian.length > 0) {
+                subVarian = item.subVarian.map((sv, idx) => ({
+                    label: String(sv.label || item.satuan || `Ukuran ${idx + 1}`).trim(),
+                    tiers: normalisasiTiers(sv.tiers, hargaDasar)
+                }));
+            } else {
+                subVarian = [{
+                    label: String(item.satuan || 'Standar').trim(),
+                    tiers: normalisasiTiers(item.tiers, hargaDasar)
+                }];
+            }
+
+            const firstTiers = (subVarian[0] && Array.isArray(subVarian[0].tiers)) ? subVarian[0].tiers : [];
+            const firstHarga = firstTiers.length > 0 ? Number(firstTiers[0].harga || hargaDasar) : hargaDasar;
+
             return {
                 nama: String(item.nama || '').trim(),
-                harga: tiers[0] ? Number(tiers[0].harga || hargaDasar) : hargaDasar,
+                harga: firstHarga,
                 tipe: item.tipe || 'normal',
-                tiers
+                catatan: String(item.catatan || '').trim(),
+                subVarian,
+                tiers: firstTiers
             };
         }
 
@@ -745,9 +775,9 @@
             loadKategoriCache();
             populateKategoriSelects();
             try {
-                const res = await fetch(`${HARGA_API_URL}?action=getKategori`);
+                const res = await fetch(`${HARGA_API_URL}?action=getKategori&t=${Date.now()}`);
                 const data = await res.json();
-                if (Array.isArray(data)) {
+                if (Array.isArray(data) && data.length > 0) {
                     masterKategoriList = data.map(normalisasiItemHarga).filter(k => k.nama);
                     localStorage.setItem(HARGA_CACHE_KEY, JSON.stringify(masterKategoriList));
                     populateKategoriSelects();
@@ -760,7 +790,7 @@
         function populateKategoriSelects() {
             document.querySelectorAll('.item-kategori').forEach(sel => {
                 const current = sel.value;
-                sel.innerHTML = '<option value="">-- Kategori Barang --</option>';
+                sel.innerHTML = '<option value="">-- Kategori --</option>';
                 masterKategoriList.forEach(k => {
                     const norm = normalisasiItemHarga(k);
                     const opt = document.createElement('option');
@@ -771,6 +801,10 @@
                     if(norm.nama === current) opt.selected = true;
                     sel.appendChild(opt);
                 });
+                const row = sel.closest('.item-row');
+                if (row && sel.value) {
+                    populateVarianSelect(row, false);
+                }
             });
         }
 
@@ -781,13 +815,51 @@
             return found ? normalisasiItemHarga(found) : null;
         }
 
-        function getHargaByTier(katObj, qtyAngka, fallbackHarga) {
-            if (!katObj) return Number(fallbackHarga || 0);
+        function populateVarianSelect(row, keepExisting = true) {
+            const katObj = getKatObjFromRow(row);
+            const varSel = row.querySelector('.item-varian');
+            if (!varSel) return;
+
+            if (!katObj || !Array.isArray(katObj.subVarian) || katObj.subVarian.length <= 1) {
+                varSel.innerHTML = '<option value="">-- Ukuran --</option>';
+                varSel.classList.add('hidden');
+                return;
+            }
+
+            const prevVal = keepExisting ? varSel.value : '';
+            varSel.innerHTML = '';
+            katObj.subVarian.forEach((sv, idx) => {
+                const opt = document.createElement('option');
+                opt.value = String(idx);
+                opt.innerText = sv.label;
+                if (prevVal !== '' && String(idx) === String(prevVal)) {
+                    opt.selected = true;
+                }
+                varSel.appendChild(opt);
+            });
+            varSel.classList.remove('hidden');
+        }
+
+        function getActiveTiersFromRow(row, katObj) {
+            if (!katObj) return [];
+            const varSel = row.querySelector('.item-varian');
+            if (Array.isArray(katObj.subVarian) && katObj.subVarian.length > 0) {
+                const idx = varSel && !varSel.classList.contains('hidden') ? Number(varSel.value || 0) : 0;
+                const sub = katObj.subVarian[idx] || katObj.subVarian[0];
+                if (sub && Array.isArray(sub.tiers) && sub.tiers.length > 0) {
+                    return sub.tiers;
+                }
+            }
+            return Array.isArray(katObj.tiers) ? katObj.tiers : [];
+        }
+
+        function getHargaByTier(tiers, qtyAngka, fallbackHarga) {
+            const listTiers = Array.isArray(tiers) ? tiers : [];
             const q = Number(qtyAngka) || 0;
-            const tiers = Array.isArray(katObj.tiers) ? katObj.tiers : [];
-            if (q > 0 && tiers.length > 0) {
-                for (const t of tiers) {
-                    const minQ = Number(t.minQty || 0);
+
+            if (q > 0 && listTiers.length > 0) {
+                for (const t of listTiers) {
+                    const minQ = Number(t.minQty || 1);
                     const maxQ = (t.maxQty === '' || t.maxQty === null || t.maxQty === undefined)
                         ? Infinity
                         : Number(t.maxQty);
@@ -795,8 +867,17 @@
                         return Number(t.harga || 0);
                     }
                 }
+                const lastTier = listTiers[listTiers.length - 1];
+                if (lastTier && q >= Number(lastTier.minQty || 1)) {
+                    return Number(lastTier.harga || 0);
+                }
             }
-            return Number(fallbackHarga || katObj.harga || 0);
+
+            if (listTiers.length > 0) {
+                return Number(listTiers[0].harga || fallbackHarga || 0);
+            }
+
+            return Number(fallbackHarga || 0);
         }
 
         function syncRowPriceFromTier(row, forceUpdate = false) {
@@ -805,8 +886,10 @@
             if (!katObj || !priceInput) return;
             if (!forceUpdate && priceInput.dataset.manualPrice === '1') return;
 
-            const qty = getHitungQty(row);
-            const hargaTier = getHargaByTier(katObj, qty, katObj.harga);
+            const tiers = getActiveTiersFromRow(row, katObj);
+            const qtyRaw = parseQtyMeter(row.querySelector('.qty').value);
+            const qtyEfektif = qtyRaw > 0 ? getHitungQty(row) : 1;
+            const hargaTier = getHargaByTier(tiers, qtyEfektif, katObj.harga);
             priceInput.value = Number(hargaTier || 0).toLocaleString('id-ID');
         }
 
@@ -814,11 +897,45 @@
             const row = sel.closest('.item-row');
             const nameInput = row.querySelector('.item-name');
             const priceInput = row.querySelector('.price');
+            populateVarianSelect(row, false);
+
             if (sel.value) {
-                if (!nameInput.value) nameInput.value = sel.value;
+                if (!nameInput.value) {
+                    const katObj = getKatObjFromRow(row);
+                    const varSel = row.querySelector('.item-varian');
+                    if (katObj && varSel && !varSel.classList.contains('hidden')) {
+                        const sub = katObj.subVarian[Number(varSel.value || 0)];
+                        nameInput.value = sub ? `${katObj.nama} (${sub.label})` : katObj.nama;
+                    } else {
+                        nameInput.value = sel.value;
+                    }
+                }
                 priceInput.dataset.manualPrice = '';
                 syncRowPriceFromTier(row, true);
+            } else {
+                priceInput.value = '';
+                row.querySelector('.subtotal-text').innerText = 'Rp 0';
             }
+            hitungTotal();
+        }
+
+        function onVarianChange(varSel) {
+            const row = varSel.closest('.item-row');
+            const katObj = getKatObjFromRow(row);
+            const nameInput = row.querySelector('.item-name');
+            const priceInput = row.querySelector('.price');
+
+            if (katObj && nameInput) {
+                const sub = katObj.subVarian[Number(varSel.value || 0)];
+                if (sub && (!nameInput.value || nameInput.value.startsWith(katObj.nama))) {
+                    nameInput.value = `${katObj.nama} (${sub.label})`;
+                }
+            }
+
+            if (priceInput) {
+                priceInput.dataset.manualPrice = '';
+            }
+            syncRowPriceFromTier(row, true);
             hitungTotal();
         }
 
@@ -849,19 +966,27 @@
             }
         }
 
+        function buatItemRowHtml() {
+            return `
+                <div class="item-row grid grid-cols-1 md:grid-cols-12 gap-3 items-center bg-gradient-to-r from-emerald-50/90 to-sky-50/70 p-4 rounded-2xl border border-emerald-200/70">
+                    <select class="item-kategori md:col-span-2 p-3 rounded-xl border outline-none bg-white font-medium text-xs" onchange="onKategoriChange(this)">
+                        <option value="">-- Kategori --</option>
+                    </select>
+                    <select class="item-varian hidden md:col-span-2 p-3 rounded-xl border outline-none bg-white font-medium text-xs" onchange="onVarianChange(this)">
+                        <option value="">-- Ukuran --</option>
+                    </select>
+                    <input type="text" placeholder="Nama Barang" class="item-name md:col-span-3 p-3 rounded-xl border outline-none bg-white text-sm">
+                    <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty md:col-span-2 p-3 rounded-xl border outline-none bg-white text-sm" oninput="onQtyInput(this)">
+                    <input type="text" placeholder="Harga" class="price md:col-span-2 p-3 rounded-xl border outline-none bg-white text-sm" oninput="formatInputRupiah(this); this.dataset.manualPrice='1'; hitungTotal()">
+                    <span class="subtotal-text md:col-span-1 font-bold text-right text-slate-800 text-xs">Rp 0</span>
+                </div>`;
+        }
+
         function addItem() {
             const container = document.getElementById('items-container');
-            const newRow = document.createElement('div');
-            newRow.className = 'item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-gradient-to-r from-emerald-50/90 to-sky-50/70 p-4 rounded-2xl border border-emerald-200/70';
-            newRow.innerHTML = `
-                <select class="item-kategori p-3 rounded-xl border outline-none bg-white font-medium" onchange="onKategoriChange(this)">
-                    <option value="">-- Kategori Barang --</option>
-                </select>
-                <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none bg-white">
-                <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty p-3 rounded-xl border outline-none bg-white" oninput="onQtyInput(this)">
-                <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none bg-white" oninput="formatInputRupiah(this); this.dataset.manualPrice='1'; hitungTotal()">
-                <span class="subtotal-text font-bold text-right text-slate-800">Rp 0</span>`;
-            container.appendChild(newRow);
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = buatItemRowHtml();
+            container.appendChild(wrapper.firstElementChild);
             populateKategoriSelects();
         }
 
@@ -1785,16 +1910,7 @@
             document.getElementById('persenDP').value = '0.5';
             isManualDP = false;
 
-            document.getElementById('items-container').innerHTML = `
-                <div class="item-row grid grid-cols-1 md:grid-cols-5 gap-4 items-center bg-gradient-to-r from-emerald-50/90 to-sky-50/70 p-4 rounded-2xl border border-emerald-200/70">
-                    <select class="item-kategori p-3 rounded-xl border outline-none bg-white font-medium" onchange="onKategoriChange(this)">
-                        <option value="">-- Kategori Barang --</option>
-                    </select>
-                    <input type="text" placeholder="Nama Barang" class="item-name p-3 rounded-xl border outline-none bg-white">
-                    <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="qty p-3 rounded-xl border outline-none bg-white" oninput="onQtyInput(this)">
-                    <input type="text" placeholder="Harga" class="price p-3 rounded-xl border outline-none bg-white" oninput="formatInputRupiah(this); this.dataset.manualPrice='1'; hitungTotal()">
-                    <span class="subtotal-text font-bold text-right text-slate-800">Rp 0</span>
-                </div>`;
+            document.getElementById('items-container').innerHTML = buatItemRowHtml();
 
             populateKategoriSelects();
             hitungTotal();
