@@ -11,41 +11,47 @@
         .page-section { display: none; }
         .page-section.active { display: block; }
         .nav-item { transition: all 0.2s ease; cursor: pointer; }
-        .nav-item:hover { background-color: rgba(255, 255, 255, 0.1); }
-        .nav-item.active { background-color: #10b981; color: white; font-weight: 600; }
+        .nav-item:hover { background-color: rgba(56, 189, 248, 0.16); color: #fef08a; }
+        .nav-item.active {
+            background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+            color: #ffffff;
+            font-weight: 700;
+            border-right: 4px solid #fbbf24;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+        }
         .input-form { display: none; }
         .input-form.active { display: block; }
 
         .content-canvas {
-            background-color: #eef6f3;
+            background-color: #f0f9ff;
             background-image:
-                radial-gradient(at 10% 8%, rgba(16, 185, 129, 0.14) 0px, transparent 48%),
-                radial-gradient(at 90% 15%, rgba(56, 189, 248, 0.13) 0px, transparent 46%),
-                radial-gradient(at 25% 88%, rgba(251, 191, 36, 0.11) 0px, transparent 50%),
-                radial-gradient(at 85% 85%, rgba(139, 92, 246, 0.08) 0px, transparent 48%),
-                radial-gradient(rgba(15, 118, 110, 0.08) 1px, transparent 1px);
+                radial-gradient(at 10% 8%, rgba(56, 189, 248, 0.18) 0px, transparent 48%),
+                radial-gradient(at 90% 15%, rgba(251, 191, 36, 0.16) 0px, transparent 46%),
+                radial-gradient(at 25% 88%, rgba(14, 165, 233, 0.12) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(245, 158, 11, 0.11) 0px, transparent 48%),
+                radial-gradient(rgba(2, 132, 199, 0.08) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 18px 18px;
         }
 
         .soft-card {
-            background: linear-gradient(155deg, #ffffff 0%, #f5fbf8 65%, #eef7ff 100%);
-            border: 1px solid rgba(16, 185, 129, 0.18);
-            box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.12);
+            background: linear-gradient(155deg, #ffffff 0%, #f0f9ff 65%, #fffbeb 100%);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.14);
         }
 
-        .banner-mint {
-            background: linear-gradient(120deg, #ecfdf5 0%, #ffffff 55%, #f0f9ff 100%);
-            border: 1px solid rgba(16, 185, 129, 0.25);
+        .banner-sky-gold {
+            background: linear-gradient(120deg, #e0f2fe 0%, #ffffff 55%, #fef9c3 100%);
+            border: 1px solid rgba(245, 158, 11, 0.35);
         }
 
         .banner-indigo {
-            background: linear-gradient(120deg, #eef2ff 0%, #ffffff 55%, #ecfeff 100%);
-            border: 1px solid rgba(99, 102, 241, 0.22);
+            background: linear-gradient(120deg, #e0f2fe 0%, #ffffff 55%, #fef3c7 100%);
+            border: 1px solid rgba(14, 165, 233, 0.28);
         }
 
         .banner-amber {
-            background: linear-gradient(120deg, #fffbeb 0%, #ffffff 55%, #ecfdf5 100%);
-            border: 1px solid rgba(245, 158, 11, 0.25);
+            background: linear-gradient(120deg, #fef3c7 0%, #ffffff 55%, #e0f2fe 100%);
+            border: 1px solid rgba(245, 158, 11, 0.35);
         }
 
         @media print {
@@ -78,7 +84,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-100 flex flex-col lg:flex-row text-slate-700">
+<body class="bg-sky-50 flex flex-col lg:flex-row text-slate-700">
 
     <script>
         const API_URL = "https://script.google.com/macros/s/AKfycbzO_Ru0WcvulM_roSa05sCOlTj9IdLrk-cTmpunluaWDalCJi-voV10h7clEiv4mFC-bg/exec";
@@ -89,79 +95,79 @@
         const ESTIMASI_CACHE_KEY = "asheeqa_estimasi_hari_v1";
     </script>
 
-    <div class="w-full lg:w-72 bg-slate-900 lg:h-screen text-slate-300 p-4 lg:p-6 flex flex-col lg:fixed shadow-xl z-30">
-        <div class="flex items-center gap-3 lg:gap-4 mb-4 lg:mb-12 border-b border-slate-700 pb-4 lg:pb-6 justify-between lg:justify-start">
+    <div class="w-full lg:w-72 bg-slate-900 lg:h-screen text-slate-200 p-4 lg:p-6 flex flex-col lg:fixed shadow-xl z-30 border-r border-amber-400/30">
+        <div class="flex items-center gap-3 lg:gap-4 mb-4 lg:mb-12 border-b border-amber-400/30 pb-4 lg:pb-6 justify-between lg:justify-start">
             <div class="flex items-center gap-3">
-                <img id="main-logo-img" src="" alt="Logo" class="w-10 h-10 lg:w-16 lg:h-16 rounded-xl object-contain p-1 border border-slate-600 shadow-lg bg-white">
+                <img id="main-logo-img" src="" alt="Logo" class="w-10 h-10 lg:w-16 lg:h-16 rounded-xl object-contain p-1 border-2 border-amber-400 shadow-lg bg-white">
                 <div>
                     <h2 class="text-lg lg:text-2xl font-black text-white tracking-wide leading-none">ASHEEQA</h2>
-                    <p class="text-[9px] lg:text-[11px] text-emerald-400 font-bold tracking-widest uppercase mt-1">Buku Kas & Keuangan</p>
+                    <p class="text-[9px] lg:text-[11px] text-amber-300 font-bold tracking-widest uppercase mt-1">Buku Kas & Keuangan</p>
                 </div>
             </div>
         </div>
         <nav class="flex flex-row lg:flex-col gap-1 lg:space-y-3 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 no-scrollbar">
-            <a data-page="dashboard" onclick="showPage('dashboard', this)" class="nav-item active flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg font-semibold whitespace-nowrap"><i class="fas fa-th-large w-4 lg:w-6"></i> Dashboard</a>
-            <a data-page="input" onclick="showPage('input', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-plus-circle w-4 lg:w-6"></i> Input</a>
-            <a data-page="estimasi" onclick="showPage('estimasi', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fab fa-whatsapp w-4 lg:w-6"></i> Estimasi</a>
-            <a data-page="orderflow" onclick="showPage('orderflow', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-tasks w-4 lg:w-6"></i> Flow</a>
-            <a data-page="riwayat" onclick="showPage('riwayat', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-history w-4 lg:w-6"></i> Riwayat</a>
+            <a data-page="dashboard" onclick="showPage('dashboard', this)" class="nav-item active flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg font-semibold whitespace-nowrap"><i class="fas fa-th-large w-4 lg:w-6 text-amber-300"></i> Dashboard</a>
+            <a data-page="input" onclick="showPage('input', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-plus-circle w-4 lg:w-6 text-sky-300"></i> Input</a>
+            <a data-page="estimasi" onclick="showPage('estimasi', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fab fa-whatsapp w-4 lg:w-6 text-amber-300"></i> Estimasi</a>
+            <a data-page="orderflow" onclick="showPage('orderflow', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-tasks w-4 lg:w-6 text-sky-300"></i> Flow</a>
+            <a data-page="riwayat" onclick="showPage('riwayat', this)" class="nav-item flex items-center gap-2 lg:gap-4 p-2 lg:p-4 rounded-xl text-xs lg:text-lg whitespace-nowrap"><i class="fas fa-history w-4 lg:w-6 text-amber-300"></i> Riwayat</a>
         </nav>
     </div>
 
     <div class="content-canvas flex-1 w-full lg:pl-72 min-h-screen flex flex-col relative overflow-x-hidden">
-        <div id="loading-state" class="hidden fixed inset-0 bg-slate-100/70 flex flex-col items-center justify-center z-20">
-            <div class="animate-spin rounded-full h-12 w-12 border-4 border-emerald-500 border-t-transparent mb-4"></div>
+        <div id="loading-state" class="hidden fixed inset-0 bg-sky-50/75 flex flex-col items-center justify-center z-20">
+            <div class="animate-spin rounded-full h-12 w-12 border-4 border-sky-500 border-t-amber-400 mb-4"></div>
             <p class="text-slate-600 font-semibold text-sm">Sedang memproses sinkronisasi data...</p>
         </div>
 
         <div id="dashboard" class="page-section active p-6 md:p-10 space-y-8">
-            <div class="banner-mint p-5 rounded-3xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-l-4 border-l-emerald-500 shadow-sm">
+            <div class="banner-sky-gold p-5 rounded-3xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-l-4 border-l-sky-500 shadow-sm">
                 <div>
                     <h2 class="text-2xl font-bold text-slate-800">Dashboard Financial</h2>
                     <p class="text-xs text-slate-500 font-medium mt-0.5">Ringkasan saldo kas, arus kas bulanan, dan piutang pelanggan</p>
                 </div>
-                <button onclick="updateDashboard()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition shadow-sm">
-                    <i class="fas fa-sync-alt"></i> Refresh Data
+                <button onclick="updateDashboard()" class="bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white border border-amber-300/80 px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition shadow-sm">
+                    <i class="fas fa-sync-alt text-amber-200"></i> Refresh Data
                 </button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                <div class="soft-card p-5 rounded-3xl flex items-center gap-3.5 border-t-4 border-t-blue-500">
-                    <div class="bg-blue-100/80 text-blue-600 p-3.5 rounded-2xl text-lg shrink-0"><i class="fas fa-wallet"></i></div>
+                <div class="soft-card p-5 rounded-3xl flex items-center gap-3.5 border-t-4 border-t-sky-500">
+                    <div class="bg-sky-100 text-sky-600 border border-amber-300/70 p-3.5 rounded-2xl text-lg shrink-0"><i class="fas fa-wallet"></i></div>
                     <div class="min-w-0"><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Cash</p><h3 id="saldoCash" class="text-lg font-bold text-slate-800 whitespace-nowrap">Rp 0</h3></div>
                 </div>
-                <div class="soft-card p-5 rounded-3xl flex items-center gap-3.5 border-t-4 border-t-purple-500">
-                    <div class="bg-purple-100/80 text-purple-600 p-3.5 rounded-2xl text-lg shrink-0"><i class="fas fa-university"></i></div>
+                <div class="soft-card p-5 rounded-3xl flex items-center gap-3.5 border-t-4 border-t-amber-500">
+                    <div class="bg-amber-100 text-amber-600 border border-amber-300/80 p-3.5 rounded-2xl text-lg shrink-0"><i class="fas fa-university"></i></div>
                     <div class="min-w-0"><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">BNI</p><h3 id="saldoBNI" class="text-lg font-bold text-slate-800 whitespace-nowrap">Rp 0</h3></div>
                 </div>
-                <div class="soft-card p-5 rounded-3xl flex items-center gap-3.5 border-t-4 border-t-orange-500">
-                    <div class="bg-orange-100/80 text-orange-600 p-3.5 rounded-2xl text-lg shrink-0"><i class="fas fa-university"></i></div>
+                <div class="soft-card p-5 rounded-3xl flex items-center gap-3.5 border-t-4 border-t-sky-500">
+                    <div class="bg-sky-100 text-sky-600 border border-amber-300/70 p-3.5 rounded-2xl text-lg shrink-0"><i class="fas fa-university"></i></div>
                     <div class="min-w-0"><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">BRI</p><h3 id="saldoBRI" class="text-lg font-bold text-slate-800 whitespace-nowrap">Rp 0</h3></div>
                 </div>
-                <div class="soft-card p-5 rounded-3xl flex items-center gap-3.5 border-t-4 border-t-cyan-500">
-                    <div class="bg-cyan-100/80 text-cyan-600 p-3.5 rounded-2xl text-lg shrink-0"><i class="fas fa-university"></i></div>
+                <div class="soft-card p-5 rounded-3xl flex items-center gap-3.5 border-t-4 border-t-amber-500">
+                    <div class="bg-amber-100 text-amber-600 border border-amber-300/80 p-3.5 rounded-2xl text-lg shrink-0"><i class="fas fa-university"></i></div>
                     <div class="min-w-0"><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Mandiri</p><h3 id="saldoMandiri" class="text-lg font-bold text-slate-800 whitespace-nowrap">Rp 0</h3></div>
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                <div class="bg-gradient-to-br from-emerald-500 to-teal-600 p-6 rounded-3xl text-white shadow-lg"><p class="text-emerald-100 text-sm">Masuk (Bln Ini)</p><h4 id="totalPemasukan" class="text-2xl font-bold mt-1">Rp 0</h4></div>
+                <div class="bg-gradient-to-br from-sky-500 to-blue-600 p-6 rounded-3xl text-white shadow-lg border border-amber-300/60"><p class="text-sky-100 text-sm">Masuk (Bln Ini)</p><h4 id="totalPemasukan" class="text-2xl font-bold mt-1 text-amber-200">Rp 0</h4></div>
                 <div class="bg-gradient-to-br from-rose-500 to-red-600 p-6 rounded-3xl text-white shadow-lg"><p class="text-red-100 text-sm">Keluar (Bln Ini)</p><h4 id="totalPengeluaran" class="text-2xl font-bold mt-1">Rp 0</h4></div>
-                <div class="bg-gradient-to-br from-purple-600 to-indigo-700 p-6 rounded-3xl text-white shadow-lg"><p class="text-purple-100 text-sm">Laba Bersih</p><h4 id="totalKeuntungan" class="text-2xl font-bold mt-1">Rp 0</h4></div>
+                <div class="bg-gradient-to-br from-sky-600 via-blue-700 to-slate-800 p-6 rounded-3xl text-white shadow-lg border border-amber-400/60"><p class="text-sky-100 text-sm">Laba Bersih</p><h4 id="totalKeuntungan" class="text-2xl font-bold mt-1 text-amber-300">Rp 0</h4></div>
             </div>
-            <div class="bg-gradient-to-r from-amber-500 via-amber-500 to-orange-500 p-6 rounded-3xl text-white shadow-lg w-full">
+            <div class="bg-gradient-to-r from-amber-500 via-amber-500 to-yellow-500 p-6 rounded-3xl text-white shadow-lg w-full border border-sky-200/50">
                 <p class="text-amber-100 text-sm">Total Piutang (Sisa di Pelanggan)</p>
                 <h4 id="totalPiutang" class="text-3xl font-bold mt-1">Rp 0</h4>
             </div>
         </div>
 
         <div id="input" class="page-section p-6 md:p-10">
-            <div class="max-w-5xl mx-auto soft-card p-6 md:p-8 rounded-3xl border-t-4 border-t-emerald-500">
-                <div class="banner-mint flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 p-4 rounded-2xl">
+            <div class="max-w-5xl mx-auto soft-card p-6 md:p-8 rounded-3xl border-t-4 border-t-sky-500">
+                <div class="banner-sky-gold flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 p-4 rounded-2xl">
                     <div>
                         <h2 class="text-2xl font-bold text-slate-800">Input Transaksi</h2>
                         <p class="text-xs text-slate-500 mt-0.5">Catat pemesanan baru, pengeluaran operasional, atau mutasi kas</p>
                     </div>
-                    <div class="bg-white/90 p-1.5 rounded-xl flex flex-wrap gap-1 max-w-full border border-emerald-200/70">
-                        <button onclick="showInput('pemesanan', this)" class="form-tab-btn px-5 py-2.5 rounded-lg font-semibold text-sm bg-emerald-500 text-white shadow-sm">Pemesanan</button>
+                    <div class="bg-white/90 p-1.5 rounded-xl flex flex-wrap gap-1 max-w-full border border-amber-300/80">
+                        <button onclick="showInput('pemesanan', this)" class="form-tab-btn px-5 py-2.5 rounded-lg font-semibold text-sm bg-sky-500 text-white border border-amber-300/80 shadow-sm">Pemesanan</button>
                         <button onclick="showInput('pengeluaran', this)" class="form-tab-btn px-5 py-2.5 rounded-lg font-semibold text-sm text-slate-500">Pengeluaran</button>
                         <button onclick="showInput('peralihan', this)" class="form-tab-btn px-5 py-2.5 rounded-lg font-semibold text-sm text-slate-500">Mutasi</button>
                     </div>
@@ -171,22 +177,22 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
                         <div class="md:col-span-2">
                             <label class="block text-sm font-semibold text-slate-600 mb-2">Nama Customer</label>
-                            <input type="text" id="custName" placeholder="Masukkan nama customer" class="w-full p-4 border border-emerald-200/80 rounded-2xl outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                            <input type="text" id="custName" placeholder="Masukkan nama customer" class="w-full p-4 border border-sky-200/90 rounded-2xl outline-none focus:ring-2 focus:ring-sky-500 bg-white">
                         </div>
                         <div>
                             <label class="block text-sm font-semibold text-slate-600 mb-2">Estimasi Waktu (Hari)</label>
-                            <input type="number" id="inputEstimasiHari" min="0" value="7" placeholder="Contoh: 3" class="w-full p-4 border border-emerald-200/80 rounded-2xl outline-none focus:ring-2 focus:ring-emerald-500 bg-white font-semibold text-slate-800">
+                            <input type="number" id="inputEstimasiHari" min="0" value="7" placeholder="Contoh: 3" class="w-full p-4 border border-sky-200/90 rounded-2xl outline-none focus:ring-2 focus:ring-sky-500 bg-white font-semibold text-slate-800">
                         </div>
                     </div>
                     <div>
                         <div class="flex items-center justify-between mb-2">
                             <label class="block text-sm font-semibold text-slate-600">Daftar Item Pemesanan</label>
-                            <button type="button" onclick="loadKategori()" class="text-xs font-bold text-emerald-700 hover:underline">
-                                <i class="fas fa-sync-alt mr-1"></i> Refresh Harga
+                            <button type="button" onclick="loadKategori()" class="text-xs font-bold text-sky-700 hover:text-amber-700 hover:underline">
+                                <i class="fas fa-sync-alt mr-1 text-amber-500"></i> Refresh Harga
                             </button>
                         </div>
                         <div id="items-container" class="space-y-4">
-                            <div class="item-row grid grid-cols-1 md:grid-cols-12 gap-3 items-center bg-gradient-to-r from-emerald-50/90 to-sky-50/70 p-4 rounded-2xl border border-emerald-200/70">
+                            <div class="item-row grid grid-cols-1 md:grid-cols-12 gap-3 items-center bg-gradient-to-r from-sky-50/90 to-amber-50/70 p-4 rounded-2xl border border-sky-200/80">
                                 <select class="item-kategori md:col-span-2 p-3 rounded-xl border outline-none bg-white font-medium text-xs" onchange="onKategoriChange(this)">
                                     <option value="">-- Kategori --</option>
                                 </select>
@@ -199,18 +205,18 @@
                                 <span class="subtotal-text md:col-span-1 font-bold text-right text-slate-800 text-xs">Rp 0</span>
                             </div>
                         </div>
-                        <button onclick="addItem()" class="text-emerald-700 font-semibold text-sm hover:underline mt-2 inline-block">+ Tambah Item Baru</button>
+                        <button onclick="addItem()" class="text-sky-700 font-semibold text-sm hover:text-amber-700 hover:underline mt-2 inline-block">+ Tambah Item Baru</button>
                     </div>
 
                     <div>
                         <label class="block text-sm font-semibold text-slate-600 mb-2">Diskon (Opsional)</label>
-                        <input type="text" id="inputDiskon" placeholder="Nominal Diskon" oninput="formatInputRupiah(this); hitungTotal()" class="w-full p-4 border border-emerald-200/80 rounded-2xl outline-none bg-white">
+                        <input type="text" id="inputDiskon" placeholder="Nominal Diskon" oninput="formatInputRupiah(this); hitungTotal()" class="w-full p-4 border border-sky-200/90 rounded-2xl outline-none bg-white">
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-semibold text-slate-600 mb-2">Metode Pembayaran</label>
-                            <select id="sumberDana" class="w-full p-4 border border-emerald-200/80 rounded-2xl bg-white outline-none">
+                            <select id="sumberDana" class="w-full p-4 border border-sky-200/90 rounded-2xl bg-white outline-none">
                                 <option value="Cash">Cash / Tunai</option>
                                 <option value="BRI">Transfer BRI</option>
                                 <option value="BNI">Transfer BNI</option>
@@ -220,22 +226,22 @@
                         <div>
                             <div class="flex justify-between items-center mb-2">
                                 <label class="block text-sm font-semibold text-slate-600">Manual DP / Pembayaran awal</label>
-                                <select id="persenDP" onchange="isManualDP=false; hitungTotal()" class="text-xs font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 rounded px-2 py-1 outline-none">
+                                <select id="persenDP" onchange="isManualDP=false; hitungTotal()" class="text-xs font-bold text-sky-700 bg-sky-50 border border-amber-300/80 rounded px-2 py-1 outline-none">
                                     <option value="0.5">DP 50%</option>
                                     <option value="0.6">DP 60%</option>
                                     <option value="1">Lunas 100%</option>
                                 </select>
                             </div>
-                            <input type="text" id="inputDP" placeholder="Nominal Bayar/DP" oninput="formatInputRupiah(this); markManualDP(); hitungTotal()" class="w-full p-4 border border-emerald-200/80 rounded-2xl outline-none bg-white">
+                            <input type="text" id="inputDP" placeholder="Nominal Bayar/DP" oninput="formatInputRupiah(this); markManualDP(); hitungTotal()" class="w-full p-4 border border-sky-200/90 rounded-2xl outline-none bg-white">
                         </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-6 bg-gradient-to-r from-slate-900 via-slate-800 to-teal-950 text-white p-6 rounded-3xl shadow-inner border border-teal-700/40">
-                        <div><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Total Harga</p><p id="grandTotal" class="text-2xl font-bold text-emerald-400">Rp 0</p></div>
-                        <div><p class="text-slate-400 text-xs font-bold uppercase tracking-wider">Sisa Tagihan</p><p id="sisaTagihanText" class="text-2xl font-bold text-rose-400">Rp 0</p></div>
+                    <div class="grid grid-cols-2 gap-6 bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 text-white p-6 rounded-3xl shadow-inner border border-amber-400/50">
+                        <div><p class="text-sky-200 text-xs font-bold uppercase tracking-wider">Total Harga</p><p id="grandTotal" class="text-2xl font-bold text-amber-300">Rp 0</p></div>
+                        <div><p class="text-slate-300 text-xs font-bold uppercase tracking-wider">Sisa Tagihan</p><p id="sisaTagihanText" class="text-2xl font-bold text-rose-400">Rp 0</p></div>
                     </div>
                     <div class="grid grid-cols-2 gap-4 pt-2">
-                        <button onclick="simpanData()" class="bg-blue-500 hover:bg-blue-600 text-white py-4 rounded-2xl font-bold transition shadow-md">SIMPAN DATA</button>
-                        <button onclick="simpanDanCetak()" class="bg-emerald-500 hover:bg-emerald-600 text-white py-4 rounded-2xl font-bold transition shadow-md">CETAK NOTA</button>
+                        <button onclick="simpanData()" class="bg-sky-500 hover:bg-sky-600 text-white border border-amber-300/70 py-4 rounded-2xl font-bold transition shadow-md">SIMPAN DATA</button>
+                        <button onclick="simpanDanCetak()" class="bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-slate-950 border border-sky-200/70 py-4 rounded-2xl font-bold transition shadow-md">CETAK NOTA</button>
                     </div>
                 </div>
 
@@ -284,21 +290,21 @@
         </div>
 
         <div id="estimasi" class="page-section p-6 md:p-10 space-y-6">
-            <div class="max-w-3xl mx-auto soft-card p-6 md:p-8 rounded-3xl space-y-6 border-t-4 border-t-emerald-500">
-                <div class="banner-mint p-4 rounded-2xl">
+            <div class="max-w-3xl mx-auto soft-card p-6 md:p-8 rounded-3xl space-y-6 border-t-4 border-t-sky-500">
+                <div class="banner-sky-gold p-4 rounded-2xl">
                     <h2 class="text-2xl font-bold text-slate-800">Kalkulator Estimasi Harga</h2>
                     <p class="text-xs text-slate-500 mt-0.5">Hitung perkiraan biaya cetak & kirim rincian langsung ke WhatsApp pelanggan</p>
                 </div>
-                <input type="text" id="waCustName" placeholder="Nama Calon Pelanggan" class="w-full p-4 border border-emerald-200/80 rounded-2xl outline-none bg-white">
+                <input type="text" id="waCustName" placeholder="Nama Calon Pelanggan" class="w-full p-4 border border-sky-200/90 rounded-2xl outline-none bg-white">
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <select id="waBonusPaket" onchange="hitungEstimasi()" class="w-full p-4 border border-emerald-200/80 rounded-2xl bg-white outline-none">
+                    <select id="waBonusPaket" onchange="hitungEstimasi()" class="w-full p-4 border border-sky-200/90 rounded-2xl bg-white outline-none">
                         <option value="">--- Tanpa Paket Bonus ---</option>
                         <option value="Free Desain, Plastik">Free Desain, Plastik</option>
                         <option value="Free Desain, Plastik, Label+Cetak Nama">Free Desain, Plastik, Label+Cetak Nama</option>
                         <option value="Free Desain, Plastik, Label+Cetak Nama, Undangan Digital">Free Desain, Plastik, Label+Cetak Nama, Undangan Digital</option>
                     </select>
-                    <select id="estPersenDP" onchange="hitungEstimasi()" class="w-full p-4 border border-emerald-200/80 rounded-2xl bg-white outline-none font-semibold text-slate-700">
+                    <select id="estPersenDP" onchange="hitungEstimasi()" class="w-full p-4 border border-sky-200/90 rounded-2xl bg-white outline-none font-semibold text-slate-700">
                         <option value="0.5">Pilihan DP 50%</option>
                         <option value="0.6">Pilihan DP 60%</option>
                         <option value="1">Pilihan Lunas 100%</option>
@@ -306,34 +312,34 @@
                 </div>
 
                 <div id="est-items-container" class="space-y-4">
-                    <div class="est-item-row grid grid-cols-3 gap-4 items-center bg-gradient-to-r from-emerald-50/90 to-sky-50/70 p-4 rounded-2xl border border-emerald-200/70">
+                    <div class="est-item-row grid grid-cols-3 gap-4 items-center bg-gradient-to-r from-sky-50/90 to-amber-50/70 p-4 rounded-2xl border border-sky-200/80">
                         <input type="text" placeholder="Nama Barang" class="est-name p-3 rounded-xl border outline-none bg-white">
                         <input type="text" placeholder="Qty" class="est-qty p-3 rounded-xl border outline-none bg-white" oninput="formatInputRupiah(this); hitungEstimasi()">
                         <input type="text" placeholder="Harga Satuan" class="est-price p-3 rounded-xl border outline-none bg-white" oninput="formatInputRupiah(this); hitungEstimasi()">
                     </div>
                 </div>
-                <button onclick="addEstItem()" class="text-emerald-700 font-semibold text-sm hover:underline">+ Tambah Barang</button>
+                <button onclick="addEstItem()" class="text-sky-700 font-semibold text-sm hover:text-amber-700 hover:underline">+ Tambah Barang</button>
 
-                <div class="bg-gradient-to-r from-emerald-50 to-teal-50/80 p-6 rounded-2xl border border-emerald-200/90 text-sm font-semibold space-y-2 text-slate-700">
+                <div class="bg-gradient-to-r from-sky-50 to-amber-50/80 p-6 rounded-2xl border border-amber-300/80 text-sm font-semibold space-y-2 text-slate-700">
                     <p>Total Estimasi: <span id="estTotal" class="text-slate-900 font-bold">Rp 0</span></p>
-                    <p id="estDPContainer">Wajib DP (<span id="estDPLabel">50%</span>): <span id="estDP" class="text-emerald-600 font-bold">Rp 0</span></p>
+                    <p id="estDPContainer">Wajib DP (<span id="estDPLabel">50%</span>): <span id="estDP" class="text-sky-700 font-bold">Rp 0</span></p>
                     <p id="estSisaContainer">Sisa Saat Selesai: <span id="estSisa" class="text-rose-500 font-bold">Rp 0</span></p>
                 </div>
-                <button onclick="kirimWhatsAppEstimasi()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
-                    <i class="fab fa-whatsapp text-xl"></i> KIRIM RINCIAN KE WHATSAPP
+                <button onclick="kirimWhatsAppEstimasi()" class="w-full bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white border border-amber-300/70 font-bold py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-xl text-amber-200"></i> KIRIM RINCIAN KE WHATSAPP
                 </button>
             </div>
         </div>
 
         <div id="orderflow" class="page-section p-6 md:p-10 space-y-6">
-            <div class="banner-indigo p-5 rounded-3xl border-l-4 border-l-indigo-500 shadow-sm">
+            <div class="banner-indigo p-5 rounded-3xl border-l-4 border-l-sky-500 shadow-sm">
                 <h2 class="text-2xl font-bold text-slate-800">Orderflow Monitoring (Deadline Sesuai Estimasi)</h2>
                 <p class="text-xs text-slate-500 mt-0.5">Pantau tenggat waktu pengerjaan sesuai estimasi hari masing-masing pesanan</p>
             </div>
             <div class="soft-card rounded-3xl overflow-x-auto w-full min-w-full">
                 <table class="w-full text-left border-collapse min-w-[650px]">
                     <thead>
-                        <tr class="bg-gradient-to-r from-indigo-50/90 to-sky-50/90 border-b border-indigo-100 text-slate-500 font-bold text-xs uppercase tracking-wider">
+                        <tr class="bg-gradient-to-r from-sky-50/90 to-amber-50/90 border-b border-amber-200/70 text-slate-500 font-bold text-xs uppercase tracking-wider">
                             <th class="p-4">Nama Customer</th>
                             <th class="p-4">Deskripsi Item</th>
                             <th class="p-4">Tanggal Order</th>
@@ -357,7 +363,7 @@
 
             <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 soft-card p-4 lg:p-5 rounded-3xl">
                 <div class="flex flex-wrap p-1 bg-slate-100/90 rounded-xl gap-1 w-full lg:w-auto">
-                    <button onclick="filterKategoriRiwayat('all', this)" class="riwayat-cat-btn px-4 py-2 rounded-lg font-bold text-sm bg-slate-950 text-white shadow-sm">Semua data</button>
+                    <button onclick="filterKategoriRiwayat('all', this)" class="riwayat-cat-btn px-4 py-2 rounded-lg font-bold text-sm bg-sky-600 text-white border border-amber-300/70 shadow-sm">Semua data</button>
                     <button onclick="filterKategoriRiwayat('nota', this)" class="riwayat-cat-btn px-4 py-2 rounded-lg font-semibold text-sm text-slate-500">Pemesanan (Nota)</button>
                     <button onclick="filterKategoriRiwayat('pengeluaran', this)" class="riwayat-cat-btn px-4 py-2 rounded-lg font-semibold text-sm text-slate-500">Pengeluaran</button>
                     <button onclick="filterKategoriRiwayat('peralihan', this)" class="riwayat-cat-btn px-4 py-2 rounded-lg font-semibold text-sm text-slate-500">Peralihan Dana</button>
@@ -366,29 +372,29 @@
                 <div class="flex items-center gap-3">
                     <select id="searchBulan" class="p-3 border rounded-xl bg-white text-sm font-bold outline-none text-slate-700"></select>
                     <select id="searchTahun" class="p-3 border rounded-xl bg-white text-sm font-bold outline-none text-slate-700"></select>
-                    <button onclick="eksekusiCariBulanTahun()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-3 rounded-xl font-bold text-sm shadow-md transition">
-                        <i class="fas fa-search mr-1"></i> Cari
+                    <button onclick="eksekusiCariBulanTahun()" class="bg-sky-500 hover:bg-sky-600 text-white border border-amber-300/70 px-5 py-3 rounded-xl font-bold text-sm shadow-md transition">
+                        <i class="fas fa-search mr-1 text-amber-200"></i> Cari
                     </button>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="soft-card p-4 rounded-2xl text-center border-t-4 border-t-emerald-500"><p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Masuk</p><h5 id="miniMasuk" class="text-xl font-bold text-emerald-600">Rp 0</h5></div>
+                <div class="soft-card p-4 rounded-2xl text-center border-t-4 border-t-sky-500"><p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Masuk</p><h5 id="miniMasuk" class="text-xl font-bold text-sky-600">Rp 0</h5></div>
                 <div class="soft-card p-4 rounded-2xl text-center border-t-4 border-t-red-500"><p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Keluar</p><h5 id="miniKeluar" class="text-xl font-bold text-red-500">Rp 0</h5></div>
-                <div class="soft-card p-4 rounded-2xl text-center border-t-4 border-t-purple-500"><p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Laba</p><h5 id="miniLaba" class="text-xl font-bold text-purple-600">Rp 0</h5></div>
+                <div class="soft-card p-4 rounded-2xl text-center border-t-4 border-t-amber-500"><p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Laba</p><h5 id="miniLaba" class="text-xl font-bold text-amber-600">Rp 0</h5></div>
             </div>
 
             <div class="w-full relative">
                 <i class="fas fa-search absolute left-4 top-4 text-slate-400"></i>
-                <input type="text" id="liveSearchInput" oninput="liveFilterText()" placeholder="Cari Pelanggan atau Keterangan..." class="w-full p-3.5 pl-12 border border-emerald-200/80 bg-white rounded-2xl outline-none focus:border-emerald-500 font-medium text-sm shadow-sm">
+                <input type="text" id="liveSearchInput" oninput="liveFilterText()" placeholder="Cari Pelanggan atau Keterangan..." class="w-full p-3.5 pl-12 border border-sky-200/90 bg-white rounded-2xl outline-none focus:border-sky-500 font-medium text-sm shadow-sm">
             </div>
 
             <div id="container-tabel-nota" class="riwayat-table-view space-y-3">
-                <h3 class="text-base font-bold text-slate-800 flex items-center gap-2"><i class="fas fa-file-invoice text-emerald-500"></i> Riwayat Pemesanan (Nota)</h3>
+                <h3 class="text-base font-bold text-slate-800 flex items-center gap-2"><i class="fas fa-file-invoice text-sky-500"></i> Riwayat Pemesanan (Nota)</h3>
                 <div class="soft-card rounded-3xl overflow-x-auto w-full min-w-full">
                     <table class="w-full text-left border-collapse min-w-[500px]">
                         <thead>
-                            <tr class="bg-gradient-to-r from-emerald-50/90 to-teal-50/80 border-b border-emerald-100 text-slate-500 font-bold text-xs uppercase"><th class="p-4">Pelanggan</th><th class="p-4">Total</th><th class="p-4">Sisa Piutang</th><th class="p-4 text-center">Aksi</th></tr>
+                            <tr class="bg-gradient-to-r from-sky-50/90 to-amber-50/80 border-b border-amber-200/70 text-slate-500 font-bold text-xs uppercase"><th class="p-4">Pelanggan</th><th class="p-4">Total</th><th class="p-4">Sisa Piutang</th><th class="p-4 text-center">Aksi</th></tr>
                         </thead>
                         <tbody id="tbody-nota" class="divide-y divide-slate-100 text-sm font-medium"></tbody>
                     </table>
@@ -400,7 +406,7 @@
                 <div class="soft-card rounded-3xl overflow-x-auto w-full min-w-full">
                     <table class="w-full text-left border-collapse min-w-[500px]">
                         <thead>
-                            <tr class="bg-gradient-to-r from-rose-50/90 to-orange-50/80 border-b border-rose-100 text-slate-500 font-bold text-xs uppercase"><th class="p-4">Tgl</th><th class="p-4">Keterangan Keperluan</th><th class="p-4">Total</th><th class="p-4 text-center">Aksi</th></tr>
+                            <tr class="bg-gradient-to-r from-rose-50/90 to-amber-50/80 border-b border-rose-100 text-slate-500 font-bold text-xs uppercase"><th class="p-4">Tgl</th><th class="p-4">Keterangan Keperluan</th><th class="p-4">Total</th><th class="p-4 text-center">Aksi</th></tr>
                         </thead>
                         <tbody id="tbody-pengeluaran" class="divide-y divide-slate-100 text-sm font-medium"></tbody>
                     </table>
@@ -412,7 +418,7 @@
                 <div class="soft-card rounded-3xl overflow-x-auto w-full min-w-full">
                     <table class="w-full text-left border-collapse min-w-[500px]">
                         <thead>
-                            <tr class="bg-gradient-to-r from-amber-50/90 to-yellow-50/80 border-b border-amber-100 text-slate-500 font-bold text-xs uppercase"><th class="p-4">Tgl</th><th class="p-4">Keterangan Mutasi</th><th class="p-4">Jumlah</th><th class="p-4 text-center">Aksi</th></tr>
+                            <tr class="bg-gradient-to-r from-amber-50/90 to-sky-50/80 border-b border-amber-200/70 text-slate-500 font-bold text-xs uppercase"><th class="p-4">Tgl</th><th class="p-4">Keterangan Mutasi</th><th class="p-4">Jumlah</th><th class="p-4 text-center">Aksi</th></tr>
                         </thead>
                         <tbody id="tbody-peralihan" class="divide-y divide-slate-100 text-sm font-medium"></tbody>
                     </table>
@@ -423,7 +429,7 @@
 
     <!-- MODAL EDIT NOTA -->
     <div id="modal-edit" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 overflow-y-auto">
-        <div class="bg-white rounded-3xl w-full max-w-2xl p-6 shadow-2xl space-y-4 my-8">
+        <div class="bg-white rounded-3xl w-full max-w-2xl p-6 shadow-2xl space-y-4 my-8 border border-amber-300/60">
             <div class="flex justify-between items-center border-b pb-3">
                 <h3 class="text-lg font-bold text-slate-800">Edit Data Nota Transaksi</h3>
                 <button onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times text-lg"></i></button>
@@ -444,7 +450,7 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Daftar Barang</label>
                     <div id="edit-items-container" class="space-y-3 max-h-60 overflow-y-auto p-1"></div>
-                    <button type="button" onclick="addEditItemRow()" class="text-emerald-600 font-semibold text-xs hover:underline mt-2 inline-block">+ Tambah Barang</button>
+                    <button type="button" onclick="addEditItemRow()" class="text-sky-600 font-semibold text-xs hover:underline mt-2 inline-block">+ Tambah Barang</button>
                 </div>
 
                 <div>
@@ -481,7 +487,7 @@
 
                 <div class="flex gap-3 pt-2">
                     <button type="button" onclick="closeEditModal()" class="w-1/2 bg-slate-100 py-3 rounded-xl font-bold text-sm">Batal</button>
-                    <button type="submit" class="w-1/2 bg-emerald-500 text-white py-3 rounded-xl font-bold text-sm">Simpan Perubahan</button>
+                    <button type="submit" class="w-1/2 bg-sky-500 hover:bg-sky-600 text-white border border-amber-300/70 py-3 rounded-xl font-bold text-sm">Simpan Perubahan</button>
                 </div>
             </form>
         </div>
@@ -489,7 +495,7 @@
 
     <!-- MODAL PELUNASAN -->
     <div id="modal-pelunasan" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-4">
+        <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-4 border border-amber-300/60">
             <div class="flex justify-between items-center border-b pb-3">
                 <h3 class="text-lg font-bold text-slate-800">Proses Pelunasan Nota</h3>
                 <button onclick="closePelunasanModal()" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times text-lg"></i></button>
@@ -517,7 +523,7 @@
             </div>
             <div class="flex gap-3 pt-2">
                 <button type="button" onclick="closePelunasanModal()" class="w-1/2 bg-slate-100 py-3 rounded-xl font-bold text-sm">Batal</button>
-                <button type="button" onclick="eksekusiPelunasanFinal()" class="w-1/2 bg-emerald-500 hover:bg-emerald-600 text-white py-3 rounded-xl font-bold text-sm">Lunaskan & Cetak</button>
+                <button type="button" onclick="eksekusiPelunasanFinal()" class="w-1/2 bg-sky-500 hover:bg-sky-600 text-white border border-amber-300/70 py-3 rounded-xl font-bold text-sm">Lunaskan & Cetak</button>
             </div>
         </div>
     </div>
@@ -559,9 +565,9 @@
                     <i class="fas fa-credit-card text-sky-600"></i>
                     <span>Metode DP: <strong id="print-badge-dp" class="uppercase text-sky-950">Cash</strong></span>
                 </div>
-                <div id="print-badge-lunas-container" class="hidden flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold px-3 py-1.5 rounded-xl">
-                    <i class="fas fa-check-circle text-emerald-600"></i>
-                    <span>Metode Pelunasan: <strong id="print-badge-lunas" class="uppercase text-emerald-950">-</strong></span>
+                <div id="print-badge-lunas-container" class="hidden flex items-center gap-1.5 bg-amber-50 border border-amber-300 text-amber-900 text-[11px] font-bold px-3 py-1.5 rounded-xl">
+                    <i class="fas fa-check-circle text-amber-600"></i>
+                    <span>Metode Pelunasan: <strong id="print-badge-lunas" class="uppercase text-amber-950">-</strong></span>
                 </div>
             </div>
         </div>
@@ -569,7 +575,7 @@
         <div class="border border-slate-200 rounded-xl overflow-hidden mb-6">
             <table class="w-full text-left text-xs border-collapse">
                 <thead>
-                    <tr class="bg-blue-600 text-white border-b border-blue-700 font-bold uppercase tracking-wider">
+                    <tr class="bg-sky-600 text-white border-b border-sky-700 font-bold uppercase tracking-wider">
                         <th class="p-3 text-left">Nama Barang</th>
                         <th class="p-3 text-right">Harga Satuan</th>
                         <th class="p-3 text-center w-20">Qty</th>
@@ -596,7 +602,7 @@
                     <span class="text-slate-500">Total Keseluruhan</span>
                     <span id="print-total" class="text-slate-900 font-black text-right">Rp 0</span>
                 </div>
-                <div class="flex justify-between items-center border-t border-slate-200 p-3 text-emerald-700 bg-emerald-50/20" id="print-dp-row">
+                <div class="flex justify-between items-center border-t border-slate-200 p-3 text-sky-700 bg-sky-50/20" id="print-dp-row">
                     <span id="print-dp-label">Uang Muka / DP</span>
                     <span id="print-dp" class="font-bold text-right">- Rp 0</span>
                 </div>
@@ -709,11 +715,11 @@
             document.querySelectorAll('.input-form').forEach(f => f.classList.remove('active'));
             document.getElementById('form-' + type).classList.add('active');
             document.querySelectorAll('.form-tab-btn').forEach(btn => {
-                btn.classList.remove('bg-emerald-500', 'text-white', 'shadow-sm');
+                btn.classList.remove('bg-sky-500', 'text-white', 'border', 'border-amber-300/80', 'shadow-sm');
                 btn.classList.add('text-slate-500');
             });
             element.classList.remove('text-slate-500');
-            element.classList.add('bg-emerald-500', 'text-white', 'shadow-sm');
+            element.classList.add('bg-sky-500', 'text-white', 'border', 'border-amber-300/80', 'shadow-sm');
         }
 
         function normalisasiTiers(rawTiers, fallbackHarga = 0) {
@@ -725,6 +731,15 @@
                 }));
             }
             return [{ minQty: 1, maxQty: '', harga: Number(fallbackHarga || 0) }];
+        }
+
+        function ambilHargaAwalValid(tiers, hargaDasar) {
+            if (Array.isArray(tiers)) {
+                const tierPositif = tiers.find(t => Number(t.harga || 0) > 0);
+                if (tierPositif) return Number(tierPositif.harga);
+                if (tiers.length > 0) return Number(tiers[0].harga || 0);
+            }
+            return Number(hargaDasar || 0);
         }
 
         function normalisasiItemHarga(item) {
@@ -744,7 +759,7 @@
             }
 
             const firstTiers = (subVarian[0] && Array.isArray(subVarian[0].tiers)) ? subVarian[0].tiers : [];
-            const firstHarga = firstTiers.length > 0 ? Number(firstTiers[0].harga || hargaDasar) : hargaDasar;
+            const firstHarga = ambilHargaAwalValid(firstTiers, hargaDasar);
 
             return {
                 nama: String(item.nama || '').trim(),
@@ -811,7 +826,8 @@
         function getKatObjFromRow(row) {
             const sel = row.querySelector('.item-kategori');
             if (!sel || !sel.value) return null;
-            const found = masterKategoriList.find(k => k.nama === sel.value);
+            const target = String(sel.value).trim().toLowerCase();
+            const found = masterKategoriList.find(k => String(k.nama || '').trim().toLowerCase() === target);
             return found ? normalisasiItemHarga(found) : null;
         }
 
@@ -864,20 +880,18 @@
                         ? Infinity
                         : Number(t.maxQty);
                     if (q >= minQ && q <= maxQ) {
-                        return Number(t.harga || 0);
+                        const h = Number(t.harga || 0);
+                        if (h > 0) return h;
                     }
                 }
                 const lastTier = listTiers[listTiers.length - 1];
                 if (lastTier && q >= Number(lastTier.minQty || 1)) {
-                    return Number(lastTier.harga || 0);
+                    const h = Number(lastTier.harga || 0);
+                    if (h > 0) return h;
                 }
             }
 
-            if (listTiers.length > 0) {
-                return Number(listTiers[0].harga || fallbackHarga || 0);
-            }
-
-            return Number(fallbackHarga || 0);
+            return ambilHargaAwalValid(listTiers, fallbackHarga);
         }
 
         function syncRowPriceFromTier(row, forceUpdate = false) {
@@ -968,7 +982,7 @@
 
         function buatItemRowHtml() {
             return `
-                <div class="item-row grid grid-cols-1 md:grid-cols-12 gap-3 items-center bg-gradient-to-r from-emerald-50/90 to-sky-50/70 p-4 rounded-2xl border border-emerald-200/70">
+                <div class="item-row grid grid-cols-1 md:grid-cols-12 gap-3 items-center bg-gradient-to-r from-sky-50/90 to-amber-50/70 p-4 rounded-2xl border border-sky-200/80">
                     <select class="item-kategori md:col-span-2 p-3 rounded-xl border outline-none bg-white font-medium text-xs" onchange="onKategoriChange(this)">
                         <option value="">-- Kategori --</option>
                     </select>
@@ -993,7 +1007,7 @@
         function addEstItem() {
             const container = document.getElementById('est-items-container');
             const newRow = document.createElement('div');
-            newRow.className = 'est-item-row grid grid-cols-3 gap-4 items-center bg-gradient-to-r from-emerald-50/90 to-sky-50/70 p-4 rounded-2xl border border-emerald-200/70';
+            newRow.className = 'est-item-row grid grid-cols-3 gap-4 items-center bg-gradient-to-r from-sky-50/90 to-amber-50/70 p-4 rounded-2xl border border-sky-200/80';
             newRow.innerHTML = `
                 <input type="text" placeholder="Nama Barang" class="est-name p-3 rounded-xl border outline-none bg-white">
                 <input type="text" placeholder="Qty" class="est-qty p-3 rounded-xl border outline-none bg-white" oninput="formatInputRupiah(this); hitungEstimasi()">
@@ -1005,7 +1019,7 @@
             const qtyRaw = parseQtyMeter(row.querySelector('.qty').value);
             const sel = row.querySelector('.item-kategori');
             const opt = sel ? sel.options[sel.selectedIndex] : null;
-            const katObj = masterKategoriList.find(k => k.nama === (sel ? sel.value : ''));
+            const katObj = getKatObjFromRow(row);
             const tipe = (opt && opt.dataset.tipe) || (katObj && katObj.tipe) || 'normal';
 
             if (tipe === 'spanduk' && qtyRaw > 0) {
@@ -1135,12 +1149,12 @@
 
         function filterKategoriRiwayat(kategori, element) {
             document.querySelectorAll('.riwayat-cat-btn').forEach(btn => {
-                btn.classList.remove('bg-slate-950', 'text-white', 'shadow-sm', 'font-bold');
+                btn.classList.remove('bg-sky-600', 'text-white', 'border', 'border-amber-300/70', 'shadow-sm', 'font-bold');
                 btn.classList.add('text-slate-500', 'font-semibold');
             });
 
             element.classList.remove('text-slate-500', 'font-semibold');
-            element.classList.add('bg-slate-950', 'text-white', 'shadow-sm', 'font-bold');
+            element.classList.add('bg-sky-600', 'text-white', 'border', 'border-amber-300/70', 'shadow-sm', 'font-bold');
 
             if (kategori === "all") {
                 document.getElementById('container-tabel-nota').style.display = 'block';
@@ -1260,12 +1274,12 @@
                     const safeId = String(r[0]).replace(/'/g, "\\'");
 
                     let btnAwal = `<button type="button" onclick="cetakNotaStruk('${safeId}', false)" class="text-sky-500 hover:text-sky-700 p-2 hover:bg-sky-50 rounded-lg transition" title="Cetak Nota Awal (DP)"><i class="fas fa-file-invoice"></i></button>`;
-                    let btnLunas = `<button type="button" onclick="openPelunasanModal('${safeId}')" class="text-emerald-500 hover:text-emerald-700 p-2 hover:bg-emerald-50 rounded-lg transition" title="Proses Pelunasan & Cetak"><i class="fas fa-check-circle"></i></button>`;
-                    let btnEdit = `<button type="button" onclick="openEditModal('${safeId}')" class="text-amber-500 hover:text-amber-700 p-2 hover:bg-amber-50 rounded-lg transition relative z-10" title="Edit Transaksi"><i class="fas fa-edit"></i></button>`;
+                    let btnLunas = `<button type="button" onclick="openPelunasanModal('${safeId}')" class="text-amber-500 hover:text-amber-700 p-2 hover:bg-amber-50 rounded-lg transition" title="Proses Pelunasan & Cetak"><i class="fas fa-check-circle"></i></button>`;
+                    let btnEdit = `<button type="button" onclick="openEditModal('${safeId}')" class="text-sky-600 hover:text-sky-800 p-2 hover:bg-sky-50 rounded-lg transition relative z-10" title="Edit Transaksi"><i class="fas fa-edit"></i></button>`;
                     let btnHapus = `<button type="button" onclick="deleteNota('${safeId}')" class="text-rose-500 hover:text-rose-700 p-2 hover:bg-rose-50 rounded-lg transition" title="Hapus Data"><i class="fas fa-trash-alt"></i></button>`;
 
                     const tr = document.createElement('tr');
-                    tr.className = "border-b text-xs hover:bg-emerald-50/35";
+                    tr.className = "border-b text-xs hover:bg-sky-50/40";
                     tr.innerHTML = `
                         <td class="p-4 font-bold text-slate-800">${r[1]}<br><span class="text-[10px] font-medium text-slate-400">${itemDesc}</span></td>
                         <td class="p-4 font-semibold">${fmt(r[3])}</td>
@@ -1340,11 +1354,11 @@
                 const daysLeft = Math.ceil((tglDeadline - new Date()) / (1000 * 60 * 60 * 24));
                 const sisaPiutang = Number(r[5] || 0);
 
-                let statusBadge = '<span class="px-2.5 py-1 text-xs font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Aman</span>';
+                let statusBadge = '<span class="px-2.5 py-1 text-xs font-bold rounded-full bg-sky-50 text-sky-700 border border-sky-200">Aman</span>';
                 let sisaTeks = `Sisa ${daysLeft} Hari`;
 
                 if (sisaPiutang === 0) {
-                    statusBadge = '<span class="px-2.5 py-1 text-xs font-bold rounded-full bg-blue-50 text-blue-700 border border-blue-200">Selesai</span>';
+                    statusBadge = '<span class="px-2.5 py-1 text-xs font-bold rounded-full bg-amber-50 text-amber-800 border border-amber-300">Selesai</span>';
                     sisaTeks = "-";
                 } else if (daysLeft < 0) {
                     statusBadge = '<span class="px-2.5 py-1 text-xs font-bold rounded-full bg-rose-50 text-rose-700 border border-rose-200">Overdue</span>';
@@ -1357,12 +1371,12 @@
                 try { if(itemsClean.startsWith('[')) itemsClean = JSON.parse(r[2]); } catch(e) {}
 
                 const tr = document.createElement('tr');
-                tr.className = "hover:bg-indigo-50/30 border-b text-xs";
+                tr.className = "hover:bg-sky-50/35 border-b text-xs";
                 tr.innerHTML = `
                     <td class="p-4 font-bold">${r[1] || '-'}</td>
                     <td class="p-4 max-w-xs truncate">${itemsClean}</td>
                     <td class="p-4">${tglOrder.toLocaleDateString('id-ID', {day:'numeric', month:'short'})}</td>
-                    <td class="p-4 font-semibold text-indigo-600">${tglDeadline.toLocaleDateString('id-ID', {day:'numeric', month:'short'})} <span class="text-[10px] text-slate-400">(H+${estimasiHari})</span></td>
+                    <td class="p-4 font-semibold text-sky-700">${tglDeadline.toLocaleDateString('id-ID', {day:'numeric', month:'short'})} <span class="text-[10px] text-amber-600 font-bold">(H+${estimasiHari})</span></td>
                     <td class="p-4">${sisaTeks}</td>
                     <td class="p-4 text-center">${statusBadge}</td>`;
                 tbody.appendChild(tr);
