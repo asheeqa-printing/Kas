@@ -57,8 +57,8 @@
             border: 1px solid rgba(217, 119, 6, 0.28);
         }
 
-        .nota-watermark-tertanda {
-            opacity: 0.30;
+        .nota-tertanda-box {
+            opacity: 1;
             user-select: none;
             pointer-events: none;
         }
@@ -87,7 +87,7 @@
                 border-collapse: collapse !important;
             }
             #print-area tr,
-            .nota-watermark-tertanda {
+            .nota-tertanda-box {
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
@@ -98,7 +98,7 @@
 
     <script>
         const API_URL = "https://script.google.com/macros/s/AKfycbzO_Ru0WcvulM_roSa05sCOlTj9IdLrk-cTmpunluaWDalCJi-voV10h7clEiv4mFC-bg/exec";
-        const HARGA_API_URL = "https://script.google.com/macros/s/AKfycbz1IMWmOwhsjpVaQCZu5caC-TId_Xi2ySdLuskxiG_rS4yoG02ak3TdrYril4YpcYKe/exec";
+        const HARGA_API_URL = "https://script.google.com/macros/s/AKfycby705MJ8hiMRTo5dTijrZduymbGzNvHDu1E_6rOrAk1_4DQXL4Dd0Q_XMEr4uBM4wDK/exec";
         const LOGO_URL = "https://lh3.googleusercontent.com/d/1F055wulsiC-LDjW_NMZ4yXsMSCDj53TW";
         const HARGA_CACHE_KEY = "asheeqa_pamflet_shared_harga_v1";
         const ACTIVE_PAGE_KEY = "asheeqa_active_page";
@@ -592,35 +592,36 @@
         </div>
 
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
-            <!-- Sejajar & berjarak antara Watermark Tertanda + Logo dengan Stempel LUNAS -->
-            <div class="flex flex-row items-end gap-8">
-                <div id="print-watermark-tertanda" class="nota-watermark-tertanda flex flex-col items-start text-left">
-                    <span class="text-xs font-semibold text-slate-800 mb-1">Tertanda</span>
-                    <img id="print-watermark-logo-img" src="" alt="Watermark Asheeqa Printing" class="w-20 h-20 object-contain">
-                    <span class="text-[11px] font-semibold text-slate-800 mt-0.5">Asheeqa Printing</span>
-                </div>
-
-                <div id="print-stempel-lunas" class="hidden border-4 border-amber-500 text-amber-600 font-black text-2xl tracking-widest px-6 py-2 rounded-xl uppercase transform -rotate-12 inline-block text-center shadow-sm mb-2">
-                    LUNAS
-                </div>
+            <!-- Tertanda + Logo normal tanpa transparansi -->
+            <div id="print-watermark-tertanda" class="nota-tertanda-box flex flex-col items-start text-left">
+                <span class="text-xs font-bold text-slate-800 mb-1">Tertanda</span>
+                <img id="print-watermark-logo-img" src="" alt="Logo Asheeqa Printing" class="w-20 h-20 object-contain">
+                <span class="text-xs font-bold text-slate-800 mt-0.5">Asheeqa Printing</span>
             </div>
 
-            <div class="w-80 border border-slate-300 rounded-xl overflow-hidden shadow-sm text-xs font-semibold shrink-0">
-                <div class="hidden justify-between items-center p-3 bg-slate-50/50 text-amber-700" id="print-diskon-row">
-                    <span>Diskon</span>
-                    <span id="print-diskon-val" class="font-bold text-right">- Rp 0</span>
+            <!-- Stempel LUNAS merah diletakkan dekat kolom pelunasan -->
+            <div class="flex flex-row items-center gap-5 shrink-0">
+                <div id="print-stempel-lunas" class="hidden border-4 border-red-600 text-red-600 font-black text-2xl tracking-widest px-5 py-2 rounded-xl uppercase transform -rotate-12 inline-block text-center shadow-sm">
+                    LUNAS
                 </div>
-                <div class="flex justify-between items-center border-t border-slate-200 p-3 bg-slate-50/50" id="print-total-row">
-                    <span class="text-slate-500">Total Keseluruhan</span>
-                    <span id="print-total" class="text-slate-900 font-black text-right">Rp 0</span>
-                </div>
-                <div class="flex justify-between items-center border-t border-slate-200 p-3 text-blue-700 bg-blue-50/30" id="print-dp-row">
-                    <span id="print-dp-label">Uang Muka / DP</span>
-                    <span id="print-dp" class="font-bold text-right">- Rp 0</span>
-                </div>
-                <div class="flex justify-between items-center border-t border-slate-200 p-3 text-amber-700 bg-amber-50/30 text-sm font-black" id="print-sisa-row">
-                    <span id="print-sisa-label">Sisa Pelunasan</span>
-                    <span id="print-sisa" class="text-right">Rp 0</span>
+
+                <div class="w-80 border border-slate-300 rounded-xl overflow-hidden shadow-sm text-xs font-semibold shrink-0">
+                    <div class="hidden justify-between items-center p-3 bg-slate-50/50 text-amber-700" id="print-diskon-row">
+                        <span>Diskon</span>
+                        <span id="print-diskon-val" class="font-bold text-right">- Rp 0</span>
+                    </div>
+                    <div class="flex justify-between items-center border-t border-slate-200 p-3 bg-slate-50/50" id="print-total-row">
+                        <span class="text-slate-500">Total Keseluruhan</span>
+                        <span id="print-total" class="text-slate-900 font-black text-right">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between items-center border-t border-slate-200 p-3 text-blue-700 bg-blue-50/30" id="print-dp-row">
+                        <span id="print-dp-label">Uang Muka / DP</span>
+                        <span id="print-dp" class="font-bold text-right">- Rp 0</span>
+                    </div>
+                    <div class="flex justify-between items-center border-t border-slate-200 p-3 text-amber-700 bg-amber-50/30 text-sm font-black" id="print-sisa-row">
+                        <span id="print-sisa-label">Sisa Pelunasan</span>
+                        <span id="print-sisa" class="text-right">Rp 0</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -735,14 +736,25 @@
         }
 
         function normalisasiItemHarga(item) {
-            const hargaDasar = Number(item.harga || 0);
-            const tiers = Array.isArray(item.tiers) && item.tiers.length > 0
-                ? item.tiers.map(t => ({
+            const firstSub = (Array.isArray(item.subVarian) && item.subVarian[0]) ? item.subVarian[0] : null;
+            const sourceTiers = (Array.isArray(item.tiers) && item.tiers.length > 0)
+                ? item.tiers
+                : (firstSub && Array.isArray(firstSub.tiers) && firstSub.tiers.length > 0 ? firstSub.tiers : null);
+
+            const hargaDasar = Number(
+                item.harga ||
+                (sourceTiers && sourceTiers[0] ? sourceTiers[0].harga : 0) ||
+                0
+            );
+
+            const tiers = sourceTiers
+                ? sourceTiers.map(t => ({
                     minQty: Number(t.minQty || 0),
                     maxQty: (t.maxQty === '' || t.maxQty === null || t.maxQty === undefined) ? '' : Number(t.maxQty),
                     harga: Number(t.harga || 0)
                 }))
                 : [{ minQty: 1, maxQty: '', harga: hargaDasar }];
+
             return {
                 nama: String(item.nama || '').trim(),
                 harga: tiers[0] ? Number(tiers[0].harga || hargaDasar) : hargaDasar,
@@ -770,11 +782,11 @@
             loadKategoriCache();
             populateKategoriSelects();
             try {
-                const res = await fetch(`${HARGA_API_URL}?action=getKategori`);
+                const res = await fetch(`${HARGA_API_URL}?action=getKategori&t=${Date.now()}`);
                 const data = await res.json();
-                if (Array.isArray(data)) {
+                if (Array.isArray(data) && data.length > 0) {
                     masterKategoriList = data.map(normalisasiItemHarga).filter(k => k.nama);
-                    localStorage.setItem(HARGA_CACHE_KEY, JSON.stringify(masterKategoriList));
+                    localStorage.setItem(HARGA_CACHE_KEY, JSON.stringify(data));
                     populateKategoriSelects();
                 }
             } catch (e) {
