@@ -57,6 +57,12 @@
             border: 1px solid rgba(217, 119, 6, 0.28);
         }
 
+        .nota-watermark-tertanda {
+            opacity: 0.22;
+            user-select: none;
+            pointer-events: none;
+        }
+
         @media print {
             body {
                 background-color: #ffffff !important;
@@ -80,7 +86,8 @@
                 box-sizing: border-box !important;
                 border-collapse: collapse !important;
             }
-            #print-area tr {
+            #print-area tr,
+            .nota-watermark-tertanda {
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
@@ -307,10 +314,13 @@
                 </div>
 
                 <div id="est-items-container" class="space-y-4">
-                    <div class="est-item-row grid grid-cols-3 gap-4 items-center bg-gradient-to-r from-sky-50 to-amber-50/80 p-4 rounded-2xl border border-amber-300/60">
+                    <div class="est-item-row grid grid-cols-1 sm:grid-cols-4 gap-3 items-center bg-gradient-to-r from-sky-50 to-amber-50/80 p-4 rounded-2xl border border-amber-300/60">
+                        <select class="est-kategori p-3 rounded-xl border border-sky-200 outline-none bg-white font-medium text-xs sm:text-sm" onchange="onEstKategoriChange(this)">
+                            <option value="">-- Kategori Barang --</option>
+                        </select>
                         <input type="text" placeholder="Nama Barang" class="est-name p-3 rounded-xl border border-sky-200 outline-none bg-white">
-                        <input type="text" placeholder="Qty" class="est-qty p-3 rounded-xl border border-sky-200 outline-none bg-white" oninput="formatInputRupiah(this); hitungEstimasi()">
-                        <input type="text" placeholder="Harga Satuan" class="est-price p-3 rounded-xl border border-sky-200 outline-none bg-white" oninput="formatInputRupiah(this); hitungEstimasi()">
+                        <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="est-qty p-3 rounded-xl border border-sky-200 outline-none bg-white" oninput="onEstQtyInput(this)">
+                        <input type="text" placeholder="Harga Satuan" class="est-price p-3 rounded-xl border border-sky-200 outline-none bg-white" oninput="formatInputRupiah(this); this.dataset.manualPrice='1'; hitungEstimasi()">
                     </div>
                 </div>
                 <button onclick="addEstItem()" class="text-blue-700 font-semibold text-sm hover:text-amber-700 hover:underline">+ Tambah Barang</button>
@@ -583,6 +593,13 @@
 
         <div class="flex justify-between items-end">
             <div class="flex flex-col gap-3">
+                <!-- Watermark Logo Asheeqa Printing dengan teks "Tertanda" rata kiri di atas logo (transparansi ~22%) -->
+                <div id="print-watermark-tertanda" class="nota-watermark-tertanda flex flex-col items-start text-left">
+                    <span class="text-[11px] font-bold tracking-wider text-slate-700 mb-1">Tertanda</span>
+                    <img id="print-watermark-logo-img" src="" alt="Watermark Asheeqa Printing" class="w-16 h-16 object-contain grayscale">
+                    <span class="text-[9px] font-extrabold tracking-widest uppercase text-slate-600 mt-0.5">Asheeqa Printing</span>
+                </div>
+
                 <div id="print-stempel-lunas" class="hidden border-4 border-amber-500 text-amber-600 font-black text-2xl tracking-widest px-6 py-2 rounded-xl uppercase transform -rotate-12 inline-block text-center shadow-sm">
                     LUNAS
                 </div>
@@ -766,7 +783,7 @@
         }
 
         function populateKategoriSelects() {
-            document.querySelectorAll('.item-kategori').forEach(sel => {
+            document.querySelectorAll('.item-kategori, .est-kategori').forEach(sel => {
                 const current = sel.value;
                 sel.innerHTML = '<option value="">-- Kategori Barang --</option>';
                 masterKategoriList.forEach(k => {
@@ -782,8 +799,8 @@
             });
         }
 
-        function getKatObjFromRow(row) {
-            const sel = row.querySelector('.item-kategori');
+        function getKatObjFromRow(row, selector = '.item-kategori') {
+            const sel = row.querySelector(selector);
             if (!sel || !sel.value) return null;
             const found = masterKategoriList.find(k => k.nama === sel.value);
             return found ? normalisasiItemHarga(found) : null;
@@ -838,6 +855,55 @@
             hitungTotal();
         }
 
+        function getHitungEstQty(row) {
+            const qtyInput = row.querySelector('.est-qty');
+            const qtyRaw = parseQtyMeter(qtyInput ? qtyInput.value : 0);
+            const sel = row.querySelector('.est-kategori');
+            const opt = sel ? sel.options[sel.selectedIndex] : null;
+            const katObj = masterKategoriList.find(k => k.nama === (sel ? sel.value : ''));
+            const tipe = (opt && opt.dataset.tipe) || (katObj && katObj.tipe) || 'normal';
+
+            if (tipe === 'spanduk' && qtyRaw > 0) {
+                const desimal = Number((qtyRaw - Math.floor(qtyRaw)).toFixed(4));
+                if (desimal >= 0.5) {
+                    return Math.ceil(qtyRaw);
+                }
+                return qtyRaw;
+            }
+            return qtyRaw;
+        }
+
+        function syncEstRowPriceFromTier(row, forceUpdate = false) {
+            const katObj = getKatObjFromRow(row, '.est-kategori');
+            const priceInput = row.querySelector('.est-price');
+            if (!katObj || !priceInput) return;
+            if (!forceUpdate && priceInput.dataset.manualPrice === '1') return;
+
+            const qty = getHitungEstQty(row);
+            const hargaTier = getHargaByTier(katObj, qty, katObj.harga);
+            priceInput.value = Number(hargaTier || 0).toLocaleString('id-ID');
+        }
+
+        function onEstKategoriChange(sel) {
+            const row = sel.closest('.est-item-row');
+            const nameInput = row.querySelector('.est-name');
+            const priceInput = row.querySelector('.est-price');
+            if (sel.value) {
+                if (!nameInput.value) nameInput.value = sel.value;
+                priceInput.dataset.manualPrice = '';
+                syncEstRowPriceFromTier(row, true);
+            }
+            hitungEstimasi();
+        }
+
+        function onEstQtyInput(qtyElm) {
+            const row = qtyElm.closest('.est-item-row');
+            if (row) {
+                syncEstRowPriceFromTier(row, false);
+            }
+            hitungEstimasi();
+        }
+
         function buildDropdownSelector() {
             const bulanList = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
             const cbBulan = document.getElementById('searchBulan');
@@ -876,12 +942,16 @@
         function addEstItem() {
             const container = document.getElementById('est-items-container');
             const newRow = document.createElement('div');
-            newRow.className = 'est-item-row grid grid-cols-3 gap-4 items-center bg-gradient-to-r from-sky-50 to-amber-50/80 p-4 rounded-2xl border border-amber-300/60';
+            newRow.className = 'est-item-row grid grid-cols-1 sm:grid-cols-4 gap-3 items-center bg-gradient-to-r from-sky-50 to-amber-50/80 p-4 rounded-2xl border border-amber-300/60';
             newRow.innerHTML = `
+                <select class="est-kategori p-3 rounded-xl border border-sky-200 outline-none bg-white font-medium text-xs sm:text-sm" onchange="onEstKategoriChange(this)">
+                    <option value="">-- Kategori Barang --</option>
+                </select>
                 <input type="text" placeholder="Nama Barang" class="est-name p-3 rounded-xl border border-sky-200 outline-none bg-white">
-                <input type="text" placeholder="Qty" class="est-qty p-3 rounded-xl border border-sky-200 outline-none bg-white" oninput="formatInputRupiah(this); hitungEstimasi()">
-                <input type="text" placeholder="Harga Satuan" class="est-price p-3 rounded-xl border border-sky-200 outline-none bg-white" oninput="formatInputRupiah(this); hitungEstimasi()">`;
+                <input type="text" placeholder="Qty / Ukuran (cth: 3 atau 2x5)" class="est-qty p-3 rounded-xl border border-sky-200 outline-none bg-white" oninput="onEstQtyInput(this)">
+                <input type="text" placeholder="Harga Satuan" class="est-price p-3 rounded-xl border border-sky-200 outline-none bg-white" oninput="formatInputRupiah(this); this.dataset.manualPrice='1'; hitungEstimasi()">`;
             container.appendChild(newRow);
+            populateKategoriSelects();
         }
 
         function getHitungQty(row) {
@@ -933,7 +1003,7 @@
         function hitungEstimasi() {
             let total = 0;
             document.querySelectorAll('.est-item-row').forEach(row => {
-                const qty = parseRupiah(row.querySelector('.est-qty').value);
+                const qty = getHitungEstQty(row);
                 const price = parseRupiah(row.querySelector('.est-price').value);
                 total += (qty * price);
             });
@@ -1510,8 +1580,9 @@
 
             let strings = [];
             document.querySelectorAll('.est-item-row').forEach(row => {
-                const n = row.querySelector('.est-name').value;
-                const q = parseRupiah(row.querySelector('.est-qty').value);
+                const katSel = row.querySelector('.est-kategori');
+                const n = row.querySelector('.est-name').value || (katSel ? katSel.value : '');
+                const q = getHitungEstQty(row);
                 const p = parseRupiah(row.querySelector('.est-price').value);
                 if(n) strings.push(`- ${n} (Qty: ${q} x Rp ${Number(p).toLocaleString('id-ID')})`);
             });
@@ -1829,6 +1900,8 @@
 
             document.getElementById('main-logo-img').src = LOGO_URL;
             document.getElementById('print-logo-img').src = LOGO_URL;
+            const wmLogo = document.getElementById('print-watermark-logo-img');
+            if (wmLogo) wmLogo.src = LOGO_URL;
 
             buildDropdownSelector();
             try {
